@@ -1,0 +1,46 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for EmployeeBenefits table
+# Input: employeebenefits.csv with columns: EmployeeBenefitID, EmployeeID, BenefitID,
+#        EnrollmentDate, TerminationDate, CoverageLevel, IsActive, CreatedDate
+
+CONSTRUCT {
+  ?empBenIri a hr:EmployeeBenefit ;
+    hr:employeeBenefitId ?employeeBenefitId ;
+    hr:employee ?employeeIri ;
+    hr:benefit ?benefitIri ;
+    hr:enrollmentDate ?enrollmentDate ;
+    hr:terminationDate ?terminationDate ;
+    hr:coverageLevel ?coverageLevel ;
+    hr:isActive ?isActive ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this employee benefit enrollment
+  BIND(URI(CONCAT("http://example.org/hr/employeebenefit/", STR(?EmployeeBenefitID))) AS ?empBenIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?EmployeeBenefitID) AS ?employeeBenefitId)
+  BIND(xsd:date(?EnrollmentDate) AS ?enrollmentDate)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map boolean field
+  BIND(IF(?IsActive = "1" || ?IsActive = "true" || ?IsActive = "True" || ?IsActive = "TRUE", 
+          xsd:boolean("true"), 
+          xsd:boolean("false")) AS ?isActive)
+  
+  # Map required foreign key references
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  BIND(URI(CONCAT("http://example.org/hr/benefit/", STR(?BenefitID))) AS ?benefitIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?TerminationDate) && ?TerminationDate != "", 
+          xsd:date(?TerminationDate), 
+          ?UNDEF) AS ?terminationDate)
+  
+  BIND(IF(BOUND(?CoverageLevel) && ?CoverageLevel != "", 
+          xsd:string(?CoverageLevel), 
+          ?UNDEF) AS ?coverageLevel)
+}

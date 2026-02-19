@@ -1,0 +1,49 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for TrainingCourses table
+# Input: trainingcourses.csv with columns: CourseID, CourseName, CourseCode, Provider,
+#        Description, DurationHours, Cost, IsActive, CreatedDate
+
+CONSTRUCT {
+  ?courseIri a hr:TrainingCourse ;
+    hr:courseId ?courseId ;
+    hr:courseName ?courseName ;
+    hr:courseCode ?courseCode ;
+    hr:provider ?provider ;
+    hr:description ?description ;
+    hr:durationHours ?durationHours ;
+    hr:cost ?cost ;
+    hr:isActive ?isActive ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this training course
+  BIND(URI(CONCAT("http://example.org/hr/trainingcourse/", STR(?CourseID))) AS ?courseIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?CourseID) AS ?courseId)
+  BIND(xsd:string(?CourseName) AS ?courseName)
+  BIND(xsd:string(?CourseCode) AS ?courseCode)
+  BIND(xsd:decimal(?DurationHours) AS ?durationHours)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map boolean field
+  BIND(IF(?IsActive = "1" || ?IsActive = "true" || ?IsActive = "True" || ?IsActive = "TRUE", 
+          xsd:boolean("true"), 
+          xsd:boolean("false")) AS ?isActive)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?Provider) && ?Provider != "", 
+          xsd:string(?Provider), 
+          ?UNDEF) AS ?provider)
+  
+  BIND(IF(BOUND(?Description) && ?Description != "", 
+          xsd:string(?Description), 
+          ?UNDEF) AS ?description)
+  
+  BIND(IF(BOUND(?Cost) && ?Cost != "", 
+          xsd:decimal(?Cost), 
+          ?UNDEF) AS ?cost)
+}

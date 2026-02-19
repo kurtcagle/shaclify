@@ -1,0 +1,1214 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix hr: <http://example.org/hr/ontology#> .
+@prefix hr-shape: <http://example.org/hr/shapes#> .
+
+# ============================================================
+# HUMAN RESOURCES DATABASE - COMPLETE SHACL 1.2 SCHEMA
+# ============================================================
+# Complete schema for all 11 HR database tables
+# Generated from CSV file structure analysis
+# Maps SQL Server DDL to RDF using SHACL 1.2 features
+# Uses sh:codeIdentifier for SQL column name mappings
+# Foreign keys mapped to sh:class constraints
+# ============================================================
+
+# Base Ontology Declaration
+<http://example.org/hr/ontology> a owl:Ontology ;
+    rdfs:label "Human Resources Ontology"@en ;
+    rdfs:comment "Complete RDF ontology mapping of HR database schema"@en ;
+    owl:versionInfo "1.0" ;
+    sh:shapesGraph <http://example.org/hr/shapes> .
+
+# ============================================================
+# TABLE 1: DEPARTMENTS
+# ============================================================
+
+hr:Department a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Department"@en ;
+    rdfs:comment "Organizational department"@en ;
+    sh:name "Department" ;
+    sh:description "Represents an organizational department with budget and management" ;
+    sh:intent "To organize employees into functional units" ;
+    sh:codeIdentifier "Departments" ;
+    sh:property hr-shape:Department-id ;
+    sh:property hr-shape:Department-name ;
+    sh:property hr-shape:Department-code ;
+    sh:property hr-shape:Department-manager ;
+    sh:property hr-shape:Department-budget ;
+    sh:property hr-shape:Department-created ;
+    sh:property hr-shape:Department-modified .
+
+hr-shape:Department-id a sh:PropertyShape ;
+    sh:path hr:departmentId ;
+    sh:name "Department ID" ;
+    sh:codeIdentifier "DepartmentID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Department-name a sh:PropertyShape ;
+    sh:path hr:departmentName ;
+    sh:name "Department Name" ;
+    sh:codeIdentifier "DepartmentName" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 .
+
+hr-shape:Department-code a sh:PropertyShape ;
+    sh:path hr:departmentCode ;
+    sh:name "Department Code" ;
+    sh:codeIdentifier "DepartmentCode" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 20 .
+
+hr-shape:Department-manager a sh:PropertyShape ;
+    sh:path hr:managerEmployee ;
+    sh:name "Manager" ;
+    sh:codeIdentifier "ManagerEmployeeID" ;
+    sh:class hr:Employee ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:Department-budget a sh:PropertyShape ;
+    sh:path hr:budget ;
+    sh:name "Budget" ;
+    sh:codeIdentifier "Budget" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Department-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Department-modified a sh:PropertyShape ;
+    sh:path hr:modifiedDate ;
+    sh:name "Modified Date" ;
+    sh:codeIdentifier "ModifiedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 2: POSITIONS
+# ============================================================
+
+hr:Position a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Position"@en ;
+    rdfs:comment "Job position definition"@en ;
+    sh:name "Position" ;
+    sh:description "Defines job roles with salary ranges" ;
+    sh:intent "To standardize job classifications and compensation" ;
+    sh:codeIdentifier "Positions" ;
+    sh:property hr-shape:Position-id ;
+    sh:property hr-shape:Position-title ;
+    sh:property hr-shape:Position-code ;
+    sh:property hr-shape:Position-level ;
+    sh:property hr-shape:Position-minSalary ;
+    sh:property hr-shape:Position-maxSalary ;
+    sh:property hr-shape:Position-description ;
+    sh:property hr-shape:Position-created .
+
+hr-shape:Position-id a sh:PropertyShape ;
+    sh:path hr:positionId ;
+    sh:name "Position ID" ;
+    sh:codeIdentifier "PositionID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Position-title a sh:PropertyShape ;
+    sh:path hr:positionTitle ;
+    sh:name "Position Title" ;
+    sh:codeIdentifier "PositionTitle" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 .
+
+hr-shape:Position-code a sh:PropertyShape ;
+    sh:path hr:positionCode ;
+    sh:name "Position Code" ;
+    sh:codeIdentifier "PositionCode" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 20 .
+
+hr-shape:Position-level a sh:PropertyShape ;
+    sh:path hr:jobLevel ;
+    sh:name "Job Level" ;
+    sh:codeIdentifier "JobLevel" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 ;
+    sh:maxInclusive 10 .
+
+hr-shape:Position-minSalary a sh:PropertyShape ;
+    sh:path hr:minSalary ;
+    sh:name "Minimum Salary" ;
+    sh:codeIdentifier "MinSalary" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Position-maxSalary a sh:PropertyShape ;
+    sh:path hr:maxSalary ;
+    sh:name "Maximum Salary" ;
+    sh:codeIdentifier "MaxSalary" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Position-description a sh:PropertyShape ;
+    sh:path hr:description ;
+    sh:name "Description" ;
+    sh:codeIdentifier "Description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 500 .
+
+hr-shape:Position-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# Salary range constraint
+hr-shape:Position-salaryRange a sh:NodeShape ;
+    sh:targetClass hr:Position ;
+    sh:property [
+        sh:path hr:minSalary ;
+        sh:lessThan hr:maxSalary ;
+        sh:message "Minimum salary must be less than maximum salary"
+    ] .
+
+# ============================================================
+# TABLE 3: EMPLOYEES
+# ============================================================
+
+hr:Employee a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Employee"@en ;
+    rdfs:comment "Employee personnel record"@en ;
+    sh:name "Employee" ;
+    sh:description "Complete employee information including contact and personal details" ;
+    sh:intent "To maintain comprehensive employee records" ;
+    sh:codeIdentifier "Employees" ;
+    sh:property hr-shape:Employee-id ;
+    sh:property hr-shape:Employee-firstName ;
+    sh:property hr-shape:Employee-lastName ;
+    sh:property hr-shape:Employee-middleName ;
+    sh:property hr-shape:Employee-email ;
+    sh:property hr-shape:Employee-phone ;
+    sh:property hr-shape:Employee-dob ;
+    sh:property hr-shape:Employee-hireDate ;
+    sh:property hr-shape:Employee-terminationDate ;
+    sh:property hr-shape:Employee-status ;
+    sh:property hr-shape:Employee-ssn ;
+    sh:property hr-shape:Employee-address ;
+    sh:property hr-shape:Employee-city ;
+    sh:property hr-shape:Employee-state ;
+    sh:property hr-shape:Employee-zip ;
+    sh:property hr-shape:Employee-emergencyName ;
+    sh:property hr-shape:Employee-emergencyPhone ;
+    sh:property hr-shape:Employee-created ;
+    sh:property hr-shape:Employee-modified .
+
+hr-shape:Employee-id a sh:PropertyShape ;
+    sh:path hr:employeeId ;
+    sh:name "Employee ID" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Employee-firstName a sh:PropertyShape ;
+    sh:path hr:firstName ;
+    sh:name "First Name" ;
+    sh:codeIdentifier "FirstName" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Employee-lastName a sh:PropertyShape ;
+    sh:path hr:lastName ;
+    sh:name "Last Name" ;
+    sh:codeIdentifier "LastName" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Employee-middleName a sh:PropertyShape ;
+    sh:path hr:middleName ;
+    sh:name "Middle Name" ;
+    sh:codeIdentifier "MiddleName" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Employee-email a sh:PropertyShape ;
+    sh:path hr:email ;
+    sh:name "Email" ;
+    sh:codeIdentifier "Email" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 ;
+    sh:pattern "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" .
+
+hr-shape:Employee-phone a sh:PropertyShape ;
+    sh:path hr:phone ;
+    sh:name "Phone" ;
+    sh:codeIdentifier "Phone" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "^\\d{3}-\\d{4}$|^\\d{3}-\\d{3}-\\d{4}$" .
+
+hr-shape:Employee-dob a sh:PropertyShape ;
+    sh:path hr:dateOfBirth ;
+    sh:name "Date of Birth" ;
+    sh:codeIdentifier "DateOfBirth" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Employee-hireDate a sh:PropertyShape ;
+    sh:path hr:hireDate ;
+    sh:name "Hire Date" ;
+    sh:codeIdentifier "HireDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Employee-terminationDate a sh:PropertyShape ;
+    sh:path hr:terminationDate ;
+    sh:name "Termination Date" ;
+    sh:codeIdentifier "TerminationDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:Employee-status a sh:PropertyShape ;
+    sh:path hr:employeeStatus ;
+    sh:name "Employee Status" ;
+    sh:codeIdentifier "EmployeeStatus" ;
+    sh:in ("Active" "Inactive" "OnLeave" "Terminated") ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Employee-ssn a sh:PropertyShape ;
+    sh:path hr:ssn ;
+    sh:name "SSN" ;
+    sh:codeIdentifier "SSN" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "^\\d{3}-\\d{2}-\\d{4}$" .
+
+hr-shape:Employee-address a sh:PropertyShape ;
+    sh:path hr:address ;
+    sh:name "Address" ;
+    sh:codeIdentifier "Address" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 200 .
+
+hr-shape:Employee-city a sh:PropertyShape ;
+    sh:path hr:city ;
+    sh:name "City" ;
+    sh:codeIdentifier "City" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Employee-state a sh:PropertyShape ;
+    sh:path hr:state ;
+    sh:name "State" ;
+    sh:codeIdentifier "State" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "^[A-Z]{2}$" .
+
+hr-shape:Employee-zip a sh:PropertyShape ;
+    sh:path hr:zipCode ;
+    sh:name "ZIP Code" ;
+    sh:codeIdentifier "ZipCode" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "^\\d{5}(-\\d{4})?$" .
+
+hr-shape:Employee-emergencyName a sh:PropertyShape ;
+    sh:path hr:emergencyContactName ;
+    sh:name "Emergency Contact Name" ;
+    sh:codeIdentifier "EmergencyContactName" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 .
+
+hr-shape:Employee-emergencyPhone a sh:PropertyShape ;
+    sh:path hr:emergencyContactPhone ;
+    sh:name "Emergency Contact Phone" ;
+    sh:codeIdentifier "EmergencyContactPhone" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:pattern "^\\d{3}-\\d{4}$|^\\d{3}-\\d{3}-\\d{4}$" .
+
+hr-shape:Employee-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Employee-modified a sh:PropertyShape ;
+    sh:path hr:modifiedDate ;
+    sh:name "Modified Date" ;
+    sh:codeIdentifier "ModifiedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 4: EMPLOYEE POSITIONS
+# ============================================================
+
+hr:EmployeePosition a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Employee Position"@en ;
+    rdfs:comment "Assignment of employee to position in department"@en ;
+    sh:name "Employee Position" ;
+    sh:description "Tracks employee position assignments over time" ;
+    sh:intent "To maintain history of employee role assignments" ;
+    sh:codeIdentifier "EmployeePositions" ;
+    sh:property hr-shape:EmpPos-id ;
+    sh:property hr-shape:EmpPos-employee ;
+    sh:property hr-shape:EmpPos-department ;
+    sh:property hr-shape:EmpPos-position ;
+    sh:property hr-shape:EmpPos-startDate ;
+    sh:property hr-shape:EmpPos-endDate ;
+    sh:property hr-shape:EmpPos-isCurrent ;
+    sh:property hr-shape:EmpPos-reason ;
+    sh:property hr-shape:EmpPos-created .
+
+hr-shape:EmpPos-id a sh:PropertyShape ;
+    sh:path hr:employeePositionId ;
+    sh:name "Employee Position ID" ;
+    sh:codeIdentifier "EmployeePositionID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:EmpPos-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpPos-department a sh:PropertyShape ;
+    sh:path hr:department ;
+    sh:name "Department" ;
+    sh:codeIdentifier "DepartmentID" ;
+    sh:class hr:Department ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpPos-position a sh:PropertyShape ;
+    sh:path hr:position ;
+    sh:name "Position" ;
+    sh:codeIdentifier "PositionID" ;
+    sh:class hr:Position ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpPos-startDate a sh:PropertyShape ;
+    sh:path hr:startDate ;
+    sh:name "Start Date" ;
+    sh:codeIdentifier "StartDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:EmpPos-endDate a sh:PropertyShape ;
+    sh:path hr:endDate ;
+    sh:name "End Date" ;
+    sh:codeIdentifier "EndDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:EmpPos-isCurrent a sh:PropertyShape ;
+    sh:path hr:isCurrent ;
+    sh:name "Is Current" ;
+    sh:codeIdentifier "IsCurrent" ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:EmpPos-reason a sh:PropertyShape ;
+    sh:path hr:reasonForChange ;
+    sh:name "Reason for Change" ;
+    sh:codeIdentifier "ReasonForChange" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 200 .
+
+hr-shape:EmpPos-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 5: SALARIES
+# ============================================================
+
+hr:Salary a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Salary"@en ;
+    rdfs:comment "Employee salary history"@en ;
+    sh:name "Salary" ;
+    sh:description "Tracks employee compensation over time" ;
+    sh:intent "To maintain complete salary history with approvals" ;
+    sh:codeIdentifier "Salaries" ;
+    sh:property hr-shape:Salary-id ;
+    sh:property hr-shape:Salary-employee ;
+    sh:property hr-shape:Salary-amount ;
+    sh:property hr-shape:Salary-effectiveDate ;
+    sh:property hr-shape:Salary-endDate ;
+    sh:property hr-shape:Salary-type ;
+    sh:property hr-shape:Salary-reason ;
+    sh:property hr-shape:Salary-approvedBy ;
+    sh:property hr-shape:Salary-created .
+
+hr-shape:Salary-id a sh:PropertyShape ;
+    sh:path hr:salaryId ;
+    sh:name "Salary ID" ;
+    sh:codeIdentifier "SalaryID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Salary-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:Salary-amount a sh:PropertyShape ;
+    sh:path hr:salaryAmount ;
+    sh:name "Salary Amount" ;
+    sh:codeIdentifier "SalaryAmount" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Salary-effectiveDate a sh:PropertyShape ;
+    sh:path hr:effectiveDate ;
+    sh:name "Effective Date" ;
+    sh:codeIdentifier "EffectiveDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Salary-endDate a sh:PropertyShape ;
+    sh:path hr:endDate ;
+    sh:name "End Date" ;
+    sh:codeIdentifier "EndDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:Salary-type a sh:PropertyShape ;
+    sh:path hr:salaryType ;
+    sh:name "Salary Type" ;
+    sh:codeIdentifier "SalaryType" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Salary-reason a sh:PropertyShape ;
+    sh:path hr:changeReason ;
+    sh:name "Change Reason" ;
+    sh:codeIdentifier "ChangeReason" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 200 .
+
+hr-shape:Salary-approvedBy a sh:PropertyShape ;
+    sh:path hr:approvedBy ;
+    sh:name "Approved By" ;
+    sh:codeIdentifier "ApprovedBy" ;
+    sh:class hr:Employee ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:Salary-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 6: BENEFITS
+# ============================================================
+
+hr:Benefit a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Benefit"@en ;
+    rdfs:comment "Employee benefit plan"@en ;
+    sh:name "Benefit" ;
+    sh:description "Available employee benefit plans" ;
+    sh:intent "To define benefit offerings with costs" ;
+    sh:codeIdentifier "Benefits" ;
+    sh:property hr-shape:Benefit-id ;
+    sh:property hr-shape:Benefit-name ;
+    sh:property hr-shape:Benefit-type ;
+    sh:property hr-shape:Benefit-description ;
+    sh:property hr-shape:Benefit-employerCost ;
+    sh:property hr-shape:Benefit-employeeCost ;
+    sh:property hr-shape:Benefit-isActive ;
+    sh:property hr-shape:Benefit-created .
+
+hr-shape:Benefit-id a sh:PropertyShape ;
+    sh:path hr:benefitId ;
+    sh:name "Benefit ID" ;
+    sh:codeIdentifier "BenefitID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Benefit-name a sh:PropertyShape ;
+    sh:path hr:benefitName ;
+    sh:name "Benefit Name" ;
+    sh:codeIdentifier "BenefitName" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 .
+
+hr-shape:Benefit-type a sh:PropertyShape ;
+    sh:path hr:benefitType ;
+    sh:name "Benefit Type" ;
+    sh:codeIdentifier "BenefitType" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:Benefit-description a sh:PropertyShape ;
+    sh:path hr:description ;
+    sh:name "Description" ;
+    sh:codeIdentifier "Description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 500 .
+
+hr-shape:Benefit-employerCost a sh:PropertyShape ;
+    sh:path hr:employerCost ;
+    sh:name "Employer Cost" ;
+    sh:codeIdentifier "EmployerCost" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Benefit-employeeCost a sh:PropertyShape ;
+    sh:path hr:employeeCost ;
+    sh:name "Employee Cost" ;
+    sh:codeIdentifier "EmployeeCost" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Benefit-isActive a sh:PropertyShape ;
+    sh:path hr:isActive ;
+    sh:name "Is Active" ;
+    sh:codeIdentifier "IsActive" ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Benefit-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 7: EMPLOYEE BENEFITS
+# ============================================================
+
+hr:EmployeeBenefit a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Employee Benefit"@en ;
+    rdfs:comment "Employee benefit enrollment"@en ;
+    sh:name "Employee Benefit" ;
+    sh:description "Tracks employee benefit enrollments" ;
+    sh:intent "To manage employee benefit selections and coverage" ;
+    sh:codeIdentifier "EmployeeBenefits" ;
+    sh:property hr-shape:EmpBenefit-id ;
+    sh:property hr-shape:EmpBenefit-employee ;
+    sh:property hr-shape:EmpBenefit-benefit ;
+    sh:property hr-shape:EmpBenefit-enrollmentDate ;
+    sh:property hr-shape:EmpBenefit-terminationDate ;
+    sh:property hr-shape:EmpBenefit-coverageLevel ;
+    sh:property hr-shape:EmpBenefit-isActive ;
+    sh:property hr-shape:EmpBenefit-created .
+
+hr-shape:EmpBenefit-id a sh:PropertyShape ;
+    sh:path hr:employeeBenefitId ;
+    sh:name "Employee Benefit ID" ;
+    sh:codeIdentifier "EmployeeBenefitID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:EmpBenefit-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpBenefit-benefit a sh:PropertyShape ;
+    sh:path hr:benefit ;
+    sh:name "Benefit" ;
+    sh:codeIdentifier "BenefitID" ;
+    sh:class hr:Benefit ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpBenefit-enrollmentDate a sh:PropertyShape ;
+    sh:path hr:enrollmentDate ;
+    sh:name "Enrollment Date" ;
+    sh:codeIdentifier "EnrollmentDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:EmpBenefit-terminationDate a sh:PropertyShape ;
+    sh:path hr:terminationDate ;
+    sh:name "Termination Date" ;
+    sh:codeIdentifier "TerminationDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:EmpBenefit-coverageLevel a sh:PropertyShape ;
+    sh:path hr:coverageLevel ;
+    sh:name "Coverage Level" ;
+    sh:codeIdentifier "CoverageLevel" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:EmpBenefit-isActive a sh:PropertyShape ;
+    sh:path hr:isActive ;
+    sh:name "Is Active" ;
+    sh:codeIdentifier "IsActive" ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:EmpBenefit-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 8: TIME OFF REQUESTS
+# ============================================================
+
+hr:TimeOffRequest a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Time Off Request"@en ;
+    rdfs:comment "Employee time off request"@en ;
+    sh:name "Time Off Request" ;
+    sh:description "Manages employee leave requests and approvals" ;
+    sh:intent "To track and approve employee time off" ;
+    sh:codeIdentifier "TimeOffRequests" ;
+    sh:property hr-shape:TimeOff-id ;
+    sh:property hr-shape:TimeOff-employee ;
+    sh:property hr-shape:TimeOff-requestType ;
+    sh:property hr-shape:TimeOff-startDate ;
+    sh:property hr-shape:TimeOff-endDate ;
+    sh:property hr-shape:TimeOff-totalDays ;
+    sh:property hr-shape:TimeOff-requestStatus ;
+    sh:property hr-shape:TimeOff-requestDate ;
+    sh:property hr-shape:TimeOff-approvedBy ;
+    sh:property hr-shape:TimeOff-approvalDate ;
+    sh:property hr-shape:TimeOff-comments .
+
+hr-shape:TimeOff-id a sh:PropertyShape ;
+    sh:path hr:timeOffRequestId ;
+    sh:name "Time Off Request ID" ;
+    sh:codeIdentifier "TimeOffRequestID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:TimeOff-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:TimeOff-requestType a sh:PropertyShape ;
+    sh:path hr:requestType ;
+    sh:name "Request Type" ;
+    sh:codeIdentifier "RequestType" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:TimeOff-startDate a sh:PropertyShape ;
+    sh:path hr:startDate ;
+    sh:name "Start Date" ;
+    sh:codeIdentifier "StartDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:TimeOff-endDate a sh:PropertyShape ;
+    sh:path hr:endDate ;
+    sh:name "End Date" ;
+    sh:codeIdentifier "EndDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:TimeOff-totalDays a sh:PropertyShape ;
+    sh:path hr:totalDays ;
+    sh:name "Total Days" ;
+    sh:codeIdentifier "TotalDays" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.5 .
+
+hr-shape:TimeOff-requestStatus a sh:PropertyShape ;
+    sh:path hr:requestStatus ;
+    sh:name "Request Status" ;
+    sh:codeIdentifier "RequestStatus" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:TimeOff-requestDate a sh:PropertyShape ;
+    sh:path hr:requestDate ;
+    sh:name "Request Date" ;
+    sh:codeIdentifier "RequestDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:TimeOff-approvedBy a sh:PropertyShape ;
+    sh:path hr:approvedBy ;
+    sh:name "Approved By" ;
+    sh:codeIdentifier "ApprovedBy" ;
+    sh:class hr:Employee ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:TimeOff-approvalDate a sh:PropertyShape ;
+    sh:path hr:approvalDate ;
+    sh:name "Approval Date" ;
+    sh:codeIdentifier "ApprovalDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 .
+
+hr-shape:TimeOff-comments a sh:PropertyShape ;
+    sh:path hr:comments ;
+    sh:name "Comments" ;
+    sh:codeIdentifier "Comments" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 500 .
+
+# ============================================================
+# TABLE 9: PERFORMANCE REVIEWS
+# ============================================================
+
+hr:PerformanceReview a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Performance Review"@en ;
+    rdfs:comment "Employee performance evaluation"@en ;
+    sh:name "Performance Review" ;
+    sh:description "Annual or periodic performance evaluations" ;
+    sh:intent "To track employee performance and development" ;
+    sh:codeIdentifier "PerformanceReviews" ;
+    sh:property hr-shape:PerfReview-id ;
+    sh:property hr-shape:PerfReview-employee ;
+    sh:property hr-shape:PerfReview-reviewer ;
+    sh:property hr-shape:PerfReview-reviewDate ;
+    sh:property hr-shape:PerfReview-periodStart ;
+    sh:property hr-shape:PerfReview-periodEnd ;
+    sh:property hr-shape:PerfReview-overallRating ;
+    sh:property hr-shape:PerfReview-strengths ;
+    sh:property hr-shape:PerfReview-improvements ;
+    sh:property hr-shape:PerfReview-goals ;
+    sh:property hr-shape:PerfReview-acknowledged ;
+    sh:property hr-shape:PerfReview-acknowledgedDate ;
+    sh:property hr-shape:PerfReview-created .
+
+hr-shape:PerfReview-id a sh:PropertyShape ;
+    sh:path hr:reviewId ;
+    sh:name "Review ID" ;
+    sh:codeIdentifier "ReviewID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:PerfReview-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:PerfReview-reviewer a sh:PropertyShape ;
+    sh:path hr:reviewer ;
+    sh:name "Reviewer" ;
+    sh:codeIdentifier "ReviewerID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:PerfReview-reviewDate a sh:PropertyShape ;
+    sh:path hr:reviewDate ;
+    sh:name "Review Date" ;
+    sh:codeIdentifier "ReviewDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:PerfReview-periodStart a sh:PropertyShape ;
+    sh:path hr:reviewPeriodStart ;
+    sh:name "Review Period Start" ;
+    sh:codeIdentifier "ReviewPeriodStart" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:PerfReview-periodEnd a sh:PropertyShape ;
+    sh:path hr:reviewPeriodEnd ;
+    sh:name "Review Period End" ;
+    sh:codeIdentifier "ReviewPeriodEnd" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:PerfReview-overallRating a sh:PropertyShape ;
+    sh:path hr:overallRating ;
+    sh:name "Overall Rating" ;
+    sh:codeIdentifier "OverallRating" ;
+    sh:datatype xsd:decimal ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1.0 ;
+    sh:maxInclusive 5.0 .
+
+hr-shape:PerfReview-strengths a sh:PropertyShape ;
+    sh:path hr:strengthsComments ;
+    sh:name "Strengths Comments" ;
+    sh:codeIdentifier "StrengthsComments" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 2000 .
+
+hr-shape:PerfReview-improvements a sh:PropertyShape ;
+    sh:path hr:improvementComments ;
+    sh:name "Improvement Comments" ;
+    sh:codeIdentifier "ImprovementComments" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 2000 .
+
+hr-shape:PerfReview-goals a sh:PropertyShape ;
+    sh:path hr:goals ;
+    sh:name "Goals" ;
+    sh:codeIdentifier "Goals" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 2000 .
+
+hr-shape:PerfReview-acknowledged a sh:PropertyShape ;
+    sh:path hr:employeeAcknowledged ;
+    sh:name "Employee Acknowledged" ;
+    sh:codeIdentifier "EmployeeAcknowledged" ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:PerfReview-acknowledgedDate a sh:PropertyShape ;
+    sh:path hr:acknowledgedDate ;
+    sh:name "Acknowledged Date" ;
+    sh:codeIdentifier "AcknowledgedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:maxCount 1 .
+
+hr-shape:PerfReview-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 10: TRAINING COURSES
+# ============================================================
+
+hr:TrainingCourse a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Training Course"@en ;
+    rdfs:comment "Training course catalog"@en ;
+    sh:name "Training Course" ;
+    sh:description "Available training courses and programs" ;
+    sh:intent "To define training offerings for employee development" ;
+    sh:codeIdentifier "TrainingCourses" ;
+    sh:property hr-shape:Course-id ;
+    sh:property hr-shape:Course-name ;
+    sh:property hr-shape:Course-code ;
+    sh:property hr-shape:Course-provider ;
+    sh:property hr-shape:Course-description ;
+    sh:property hr-shape:Course-duration ;
+    sh:property hr-shape:Course-cost ;
+    sh:property hr-shape:Course-isActive ;
+    sh:property hr-shape:Course-created .
+
+hr-shape:Course-id a sh:PropertyShape ;
+    sh:path hr:courseId ;
+    sh:name "Course ID" ;
+    sh:codeIdentifier "CourseID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:Course-name a sh:PropertyShape ;
+    sh:path hr:courseName ;
+    sh:name "Course Name" ;
+    sh:codeIdentifier "CourseName" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 200 .
+
+hr-shape:Course-code a sh:PropertyShape ;
+    sh:path hr:courseCode ;
+    sh:name "Course Code" ;
+    sh:codeIdentifier "CourseCode" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 20 .
+
+hr-shape:Course-provider a sh:PropertyShape ;
+    sh:path hr:provider ;
+    sh:name "Provider" ;
+    sh:codeIdentifier "Provider" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 100 .
+
+hr-shape:Course-description a sh:PropertyShape ;
+    sh:path hr:description ;
+    sh:name "Description" ;
+    sh:codeIdentifier "Description" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 1000 .
+
+hr-shape:Course-duration a sh:PropertyShape ;
+    sh:path hr:durationHours ;
+    sh:name "Duration (Hours)" ;
+    sh:codeIdentifier "DurationHours" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.5 .
+
+hr-shape:Course-cost a sh:PropertyShape ;
+    sh:path hr:cost ;
+    sh:name "Cost" ;
+    sh:codeIdentifier "Cost" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.00 .
+
+hr-shape:Course-isActive a sh:PropertyShape ;
+    sh:path hr:isActive ;
+    sh:name "Is Active" ;
+    sh:codeIdentifier "IsActive" ;
+    sh:datatype xsd:boolean ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:Course-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# TABLE 11: EMPLOYEE TRAINING
+# ============================================================
+
+hr:EmployeeTraining a rdfs:Class, sh:ShapeClass ;
+    rdfs:label "Employee Training"@en ;
+    rdfs:comment "Employee training enrollment and completion"@en ;
+    sh:name "Employee Training" ;
+    sh:description "Tracks employee training enrollments and completions" ;
+    sh:intent "To manage employee training and certifications" ;
+    sh:codeIdentifier "EmployeeTraining" ;
+    sh:property hr-shape:EmpTraining-id ;
+    sh:property hr-shape:EmpTraining-employee ;
+    sh:property hr-shape:EmpTraining-course ;
+    sh:property hr-shape:EmpTraining-enrollmentDate ;
+    sh:property hr-shape:EmpTraining-completionDate ;
+    sh:property hr-shape:EmpTraining-status ;
+    sh:property hr-shape:EmpTraining-score ;
+    sh:property hr-shape:EmpTraining-certificationNumber ;
+    sh:property hr-shape:EmpTraining-expirationDate ;
+    sh:property hr-shape:EmpTraining-comments ;
+    sh:property hr-shape:EmpTraining-created .
+
+hr-shape:EmpTraining-id a sh:PropertyShape ;
+    sh:path hr:employeeTrainingId ;
+    sh:name "Employee Training ID" ;
+    sh:codeIdentifier "EmployeeTrainingID" ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:minInclusive 1 .
+
+hr-shape:EmpTraining-employee a sh:PropertyShape ;
+    sh:path hr:employee ;
+    sh:name "Employee" ;
+    sh:codeIdentifier "EmployeeID" ;
+    sh:class hr:Employee ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpTraining-course a sh:PropertyShape ;
+    sh:path hr:course ;
+    sh:name "Course" ;
+    sh:codeIdentifier "CourseID" ;
+    sh:class hr:TrainingCourse ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI .
+
+hr-shape:EmpTraining-enrollmentDate a sh:PropertyShape ;
+    sh:path hr:enrollmentDate ;
+    sh:name "Enrollment Date" ;
+    sh:codeIdentifier "EnrollmentDate" ;
+    sh:datatype xsd:date ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+hr-shape:EmpTraining-completionDate a sh:PropertyShape ;
+    sh:path hr:completionDate ;
+    sh:name "Completion Date" ;
+    sh:codeIdentifier "CompletionDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:EmpTraining-status a sh:PropertyShape ;
+    sh:path hr:status ;
+    sh:name "Status" ;
+    sh:codeIdentifier "Status" ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:EmpTraining-score a sh:PropertyShape ;
+    sh:path hr:score ;
+    sh:name "Score" ;
+    sh:codeIdentifier "Score" ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 100.0 .
+
+hr-shape:EmpTraining-certificationNumber a sh:PropertyShape ;
+    sh:path hr:certificationNumber ;
+    sh:name "Certification Number" ;
+    sh:codeIdentifier "CertificationNumber" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 50 .
+
+hr-shape:EmpTraining-expirationDate a sh:PropertyShape ;
+    sh:path hr:expirationDate ;
+    sh:name "Expiration Date" ;
+    sh:codeIdentifier "ExpirationDate" ;
+    sh:datatype xsd:date ;
+    sh:maxCount 1 .
+
+hr-shape:EmpTraining-comments a sh:PropertyShape ;
+    sh:path hr:comments ;
+    sh:name "Comments" ;
+    sh:codeIdentifier "Comments" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 500 .
+
+hr-shape:EmpTraining-created a sh:PropertyShape ;
+    sh:path hr:createdDate ;
+    sh:name "Created Date" ;
+    sh:codeIdentifier "CreatedDate" ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:maxCount 1 .
+
+# ============================================================
+# END OF SCHEMA
+# ============================================================

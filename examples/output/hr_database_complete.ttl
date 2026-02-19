@@ -1,0 +1,2434 @@
+@prefix hr: <http://example.org/hr/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/hr/benefit/10> a hr:Benefit ;
+    hr:benefitId 10 ;
+    hr:benefitName "Gym Membership Subsidy"^^xsd:string ;
+    hr:benefitType "Other"^^xsd:string ;
+    hr:createdDate "2021-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Partial reimbursement for gym memberships"^^xsd:string ;
+    hr:employeeCost 20.0 ;
+    hr:employerCost 30.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/benefit/6> a hr:Benefit ;
+    hr:benefitId 6 ;
+    hr:benefitName "Life Insurance"^^xsd:string ;
+    hr:benefitType "Life"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Basic life insurance coverage"^^xsd:string ;
+    hr:employerCost 50.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/benefit/7> a hr:Benefit ;
+    hr:benefitId 7 ;
+    hr:benefitName "Supplemental Life Insurance"^^xsd:string ;
+    hr:benefitType "Life"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Additional life insurance coverage"^^xsd:string ;
+    hr:employeeCost 35.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/benefit/8> a hr:Benefit ;
+    hr:benefitId 8 ;
+    hr:benefitName "Flexible Spending Account"^^xsd:string ;
+    hr:benefitType "Other"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Pre-tax savings for medical expenses"^^xsd:string ;
+    hr:isActive true .
+
+<http://example.org/hr/benefit/9> a hr:Benefit ;
+    hr:benefitId 9 ;
+    hr:benefitName "Employee Assistance Program"^^xsd:string ;
+    hr:benefitType "Other"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Counseling and support services"^^xsd:string ;
+    hr:employerCost 15.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/1> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Family"^^xsd:string ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeBenefitId 1 ;
+    hr:enrollmentDate "2018-06-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/10> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Family"^^xsd:string ;
+    hr:createdDate "2017-02-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:employeeBenefitId 10 ;
+    hr:enrollmentDate "2017-02-20"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/11> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Employee+Spouse"^^xsd:string ;
+    hr:createdDate "2014-11-05T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:employeeBenefitId 11 ;
+    hr:enrollmentDate "2014-11-05"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/12> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/5> ;
+    hr:createdDate "2014-11-05T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:employeeBenefitId 12 ;
+    hr:enrollmentDate "2014-11-05"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/13> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/2> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2020-01-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:employeeBenefitId 13 ;
+    hr:enrollmentDate "2020-01-15"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/14> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/2> ;
+    hr:coverageLevel "Employee+Children"^^xsd:string ;
+    hr:createdDate "2021-04-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:employeeBenefitId 14 ;
+    hr:enrollmentDate "2021-04-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/15> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Family"^^xsd:string ;
+    hr:createdDate "2012-07-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:employeeBenefitId 15 ;
+    hr:enrollmentDate "2012-07-20"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/16> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/5> ;
+    hr:createdDate "2012-07-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:employeeBenefitId 16 ;
+    hr:enrollmentDate "2012-07-20"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/17> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2019-10-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:employeeBenefitId 17 ;
+    hr:enrollmentDate "2019-10-10"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/18> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/2> ;
+    hr:coverageLevel "Employee+Spouse"^^xsd:string ;
+    hr:createdDate "2018-03-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:employeeBenefitId 18 ;
+    hr:enrollmentDate "2018-03-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/19> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/2> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2020-08-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:employeeBenefitId 19 ;
+    hr:enrollmentDate "2020-08-15"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/2> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/3> ;
+    hr:coverageLevel "Family"^^xsd:string ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeBenefitId 2 ;
+    hr:enrollmentDate "2018-06-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/20> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Family"^^xsd:string ;
+    hr:createdDate "2016-05-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:employeeBenefitId 20 ;
+    hr:enrollmentDate "2016-05-10"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/3> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/4> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeBenefitId 3 ;
+    hr:enrollmentDate "2018-06-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/4> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/5> ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeBenefitId 4 ;
+    hr:enrollmentDate "2018-06-01"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/5> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/1> ;
+    hr:coverageLevel "Employee+Spouse"^^xsd:string ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeBenefitId 5 ;
+    hr:enrollmentDate "2015-03-15"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/6> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/3> ;
+    hr:coverageLevel "Employee+Spouse"^^xsd:string ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeBenefitId 6 ;
+    hr:enrollmentDate "2015-03-15"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/7> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/5> ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeBenefitId 7 ;
+    hr:enrollmentDate "2015-03-15"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/8> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/2> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2019-09-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeeBenefitId 8 ;
+    hr:enrollmentDate "2019-09-10"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeebenefit/9> a hr:EmployeeBenefit ;
+    hr:benefit <http://example.org/hr/benefit/3> ;
+    hr:coverageLevel "Individual"^^xsd:string ;
+    hr:createdDate "2019-09-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeeBenefitId 9 ;
+    hr:enrollmentDate "2019-09-10"^^xsd:date ;
+    hr:isActive true .
+
+<http://example.org/hr/employeeposition/1> a hr:EmployeePosition ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeePositionId 1 ;
+    hr:endDate "2020-06-01"^^xsd:date ;
+    hr:position <http://example.org/hr/position/2> ;
+    hr:reasonForChange "Promotion"^^xsd:string ;
+    hr:startDate "2018-06-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/10> a hr:EmployeePosition ;
+    hr:createdDate "2012-07-20T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/3> ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:employeePositionId 10 ;
+    hr:endDate "2018-07-20"^^xsd:date ;
+    hr:position <http://example.org/hr/position/9> ;
+    hr:reasonForChange "Promotion"^^xsd:string ;
+    hr:startDate "2012-07-20"^^xsd:date .
+
+<http://example.org/hr/employeeposition/11> a hr:EmployeePosition ;
+    hr:createdDate "2018-07-20T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/3> ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:employeePositionId 11 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/10> ;
+    hr:reasonForChange "Promotion to Director"^^xsd:string ;
+    hr:startDate "2018-07-20"^^xsd:date .
+
+<http://example.org/hr/employeeposition/12> a hr:EmployeePosition ;
+    hr:createdDate "2019-10-10T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/3> ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:employeePositionId 12 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/8> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2019-10-10"^^xsd:date .
+
+<http://example.org/hr/employeeposition/13> a hr:EmployeePosition ;
+    hr:createdDate "2018-03-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/3> ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:employeePositionId 13 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/8> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2018-03-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/14> a hr:EmployeePosition ;
+    hr:createdDate "2020-08-15T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/4> ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:employeePositionId 14 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/11> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2020-08-15"^^xsd:date .
+
+<http://example.org/hr/employeeposition/15> a hr:EmployeePosition ;
+    hr:createdDate "2016-05-10T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/4> ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:employeePositionId 15 ;
+    hr:endDate "2020-05-10"^^xsd:date ;
+    hr:position <http://example.org/hr/position/12> ;
+    hr:reasonForChange "Promotion"^^xsd:string ;
+    hr:startDate "2016-05-10"^^xsd:date .
+
+<http://example.org/hr/employeeposition/16> a hr:EmployeePosition ;
+    hr:createdDate "2020-05-10T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/4> ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:employeePositionId 16 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/13> ;
+    hr:reasonForChange "Promotion to Sales Manager"^^xsd:string ;
+    hr:startDate "2020-05-10"^^xsd:date .
+
+<http://example.org/hr/employeeposition/17> a hr:EmployeePosition ;
+    hr:createdDate "2019-02-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/4> ;
+    hr:employee <http://example.org/hr/employee/13> ;
+    hr:employeePositionId 17 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/11> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2019-02-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/18> a hr:EmployeePosition ;
+    hr:createdDate "2017-11-20T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/4> ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:employeePositionId 18 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/12> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2017-11-20"^^xsd:date .
+
+<http://example.org/hr/employeeposition/19> a hr:EmployeePosition ;
+    hr:createdDate "2020-06-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/5> ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:employeePositionId 19 ;
+    hr:endDate "2023-06-01"^^xsd:date ;
+    hr:position <http://example.org/hr/position/14> ;
+    hr:reasonForChange "Promotion"^^xsd:string ;
+    hr:startDate "2020-06-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/2> a hr:EmployeePosition ;
+    hr:createdDate "2020-06-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeePositionId 2 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/3> ;
+    hr:reasonForChange "Promotion to Senior Developer"^^xsd:string ;
+    hr:startDate "2020-06-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/20> a hr:EmployeePosition ;
+    hr:createdDate "2023-06-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/5> ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:employeePositionId 20 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/15> ;
+    hr:reasonForChange "Promotion to Marketing Manager"^^xsd:string ;
+    hr:startDate "2023-06-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/21> a hr:EmployeePosition ;
+    hr:createdDate "2017-09-15T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/5> ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:employeePositionId 21 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/14> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2017-09-15"^^xsd:date .
+
+<http://example.org/hr/employeeposition/22> a hr:EmployeePosition ;
+    hr:createdDate "2021-07-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/7> ;
+    hr:employee <http://example.org/hr/employee/17> ;
+    hr:employeePositionId 22 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/18> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2021-07-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/23> a hr:EmployeePosition ;
+    hr:createdDate "2013-04-10T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/6> ;
+    hr:employee <http://example.org/hr/employee/18> ;
+    hr:employeePositionId 23 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/17> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2013-04-10"^^xsd:date .
+
+<http://example.org/hr/employeeposition/24> a hr:EmployeePosition ;
+    hr:createdDate "2019-12-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/8> ;
+    hr:employee <http://example.org/hr/employee/19> ;
+    hr:employeePositionId 24 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/19> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2019-12-01"^^xsd:date .
+
+<http://example.org/hr/employeeposition/25> a hr:EmployeePosition ;
+    hr:createdDate "2018-08-20T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/20> ;
+    hr:employeePositionId 25 ;
+    hr:endDate "2024-11-30"^^xsd:date ;
+    hr:position <http://example.org/hr/position/3> ;
+    hr:reasonForChange "Termination"^^xsd:string ;
+    hr:startDate "2018-08-20"^^xsd:date .
+
+<http://example.org/hr/employeeposition/3> a hr:EmployeePosition ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/2> ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeePositionId 3 ;
+    hr:endDate "2019-03-15"^^xsd:date ;
+    hr:position <http://example.org/hr/position/6> ;
+    hr:reasonForChange "Promotion"^^xsd:string ;
+    hr:startDate "2015-03-15"^^xsd:date .
+
+<http://example.org/hr/employeeposition/4> a hr:EmployeePosition ;
+    hr:createdDate "2019-03-15T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/2> ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeePositionId 4 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/7> ;
+    hr:reasonForChange "Promotion to HR Manager"^^xsd:string ;
+    hr:startDate "2019-03-15"^^xsd:date .
+
+<http://example.org/hr/employeeposition/5> a hr:EmployeePosition ;
+    hr:createdDate "2019-09-10T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeePositionId 5 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/1> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2019-09-10"^^xsd:date .
+
+<http://example.org/hr/employeeposition/6> a hr:EmployeePosition ;
+    hr:createdDate "2017-02-20T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:employeePositionId 6 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/2> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2017-02-20"^^xsd:date .
+
+<http://example.org/hr/employeeposition/7> a hr:EmployeePosition ;
+    hr:createdDate "2014-11-05T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:employeePositionId 7 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/5> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2014-11-05"^^xsd:date .
+
+<http://example.org/hr/employeeposition/8> a hr:EmployeePosition ;
+    hr:createdDate "2020-01-15T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/1> ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:employeePositionId 8 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/2> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2020-01-15"^^xsd:date .
+
+<http://example.org/hr/employeeposition/9> a hr:EmployeePosition ;
+    hr:createdDate "2021-04-01T09:00:00"^^xsd:dateTime ;
+    hr:department <http://example.org/hr/department/2> ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:employeePositionId 9 ;
+    hr:isCurrent true ;
+    hr:position <http://example.org/hr/position/6> ;
+    hr:reasonForChange "New Hire"^^xsd:string ;
+    hr:startDate "2021-04-01"^^xsd:date .
+
+<http://example.org/hr/employeetraining/1> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-PY-2023-001"^^xsd:string ;
+    hr:comments "Excellent performance"^^xsd:string ;
+    hr:completionDate "2023-02-28"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/2> ;
+    hr:createdDate "2023-01-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeTrainingId 1 ;
+    hr:enrollmentDate "2023-01-15"^^xsd:date ;
+    hr:score 92.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/10> a hr:EmployeeTraining ;
+    hr:comments "Currently enrolled"^^xsd:string ;
+    hr:course <http://example.org/hr/trainingcourse/1> ;
+    hr:createdDate "2024-05-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:employeeTrainingId 10 ;
+    hr:enrollmentDate "2024-05-01"^^xsd:date ;
+    hr:status "InProgress"^^xsd:string .
+
+<http://example.org/hr/employeetraining/11> a hr:EmployeeTraining ;
+    hr:comments "Improved presentation skills"^^xsd:string ;
+    hr:completionDate "2024-05-30"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/7> ;
+    hr:createdDate "2024-04-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:employeeTrainingId 11 ;
+    hr:enrollmentDate "2024-04-15"^^xsd:date ;
+    hr:score 88.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/12> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-FIN-2023-067"^^xsd:string ;
+    hr:comments "Advanced financial modeling mastery"^^xsd:string ;
+    hr:completionDate "2023-03-15"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/15> ;
+    hr:createdDate "2023-01-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:employeeTrainingId 12 ;
+    hr:enrollmentDate "2023-01-10"^^xsd:date ;
+    hr:score 94.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/13> a hr:EmployeeTraining ;
+    hr:comments "Excel skills significantly improved"^^xsd:string ;
+    hr:completionDate "2024-03-10"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/6> ;
+    hr:createdDate "2024-02-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:employeeTrainingId 13 ;
+    hr:enrollmentDate "2024-02-01"^^xsd:date ;
+    hr:score 89.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/14> a hr:EmployeeTraining ;
+    hr:comments "Good progress in Excel"^^xsd:string ;
+    hr:completionDate "2024-01-05"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/6> ;
+    hr:createdDate "2023-11-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:employeeTrainingId 14 ;
+    hr:enrollmentDate "2023-11-01"^^xsd:date ;
+    hr:score 86.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/15> a hr:EmployeeTraining ;
+    hr:comments "Sales techniques improved"^^xsd:string ;
+    hr:completionDate "2024-07-15"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/13> ;
+    hr:createdDate "2024-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:employeeTrainingId 15 ;
+    hr:enrollmentDate "2024-06-01"^^xsd:date ;
+    hr:score 82.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/16> a hr:EmployeeTraining ;
+    hr:comments "Excellent sales methodology understanding"^^xsd:string ;
+    hr:completionDate "2023-04-20"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/13> ;
+    hr:createdDate "2023-03-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:employeeTrainingId 16 ;
+    hr:enrollmentDate "2023-03-01"^^xsd:date ;
+    hr:score 90.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/17> a hr:EmployeeTraining ;
+    hr:course <http://example.org/hr/trainingcourse/13> ;
+    hr:createdDate "2024-08-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/13> ;
+    hr:employeeTrainingId 17 ;
+    hr:enrollmentDate "2024-08-01"^^xsd:date ;
+    hr:status "InProgress"^^xsd:string .
+
+<http://example.org/hr/employeetraining/18> a hr:EmployeeTraining ;
+    hr:comments "Strong sales techniques developed"^^xsd:string ;
+    hr:completionDate "2023-10-25"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/13> ;
+    hr:createdDate "2023-09-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:employeeTrainingId 18 ;
+    hr:enrollmentDate "2023-09-01"^^xsd:date ;
+    hr:score 88.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/19> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-MKT-2023-145"^^xsd:string ;
+    hr:comments "Outstanding digital marketing knowledge"^^xsd:string ;
+    hr:completionDate "2023-08-20"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/14> ;
+    hr:createdDate "2023-07-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:employeeTrainingId 19 ;
+    hr:enrollmentDate "2023-07-01"^^xsd:date ;
+    hr:score 93.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/2> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-AWS-2023-045"^^xsd:string ;
+    hr:comments "Passed certification exam"^^xsd:string ;
+    hr:completionDate "2023-07-15"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/8> ;
+    hr:createdDate "2023-06-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeTrainingId 2 ;
+    hr:enrollmentDate "2023-06-01"^^xsd:date ;
+    hr:expirationDate "2026-07-15"^^xsd:date ;
+    hr:score 88.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/20> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-MKT-2024-023"^^xsd:string ;
+    hr:comments "Good understanding of digital strategies"^^xsd:string ;
+    hr:completionDate "2024-03-01"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/14> ;
+    hr:createdDate "2024-01-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:employeeTrainingId 20 ;
+    hr:enrollmentDate "2024-01-15"^^xsd:date ;
+    hr:score 87.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/3> a hr:EmployeeTraining ;
+    hr:comments "Outstanding leadership skills demonstrated"^^xsd:string ;
+    hr:completionDate "2023-10-15"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/3> ;
+    hr:createdDate "2023-09-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeTrainingId 3 ;
+    hr:enrollmentDate "2023-09-01"^^xsd:date ;
+    hr:score 95.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/4> a hr:EmployeeTraining ;
+    hr:comments "Great communication improvements"^^xsd:string ;
+    hr:completionDate "2023-04-02"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/7> ;
+    hr:createdDate "2023-03-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeTrainingId 4 ;
+    hr:enrollmentDate "2023-03-10"^^xsd:date ;
+    hr:score 90.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/5> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-SQL-2024-012"^^xsd:string ;
+    hr:comments "Good foundation established"^^xsd:string ;
+    hr:completionDate "2024-02-20"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/1> ;
+    hr:createdDate "2024-01-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeeTrainingId 5 ;
+    hr:enrollmentDate "2024-01-10"^^xsd:date ;
+    hr:score 85.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/6> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-SAFE-2024-089"^^xsd:string ;
+    hr:comments "Perfect score on safety assessment"^^xsd:string ;
+    hr:completionDate "2024-03-08"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/4> ;
+    hr:createdDate "2024-03-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeeTrainingId 6 ;
+    hr:enrollmentDate "2024-03-01"^^xsd:date ;
+    hr:expirationDate "2027-03-08"^^xsd:date ;
+    hr:score 100.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/7> a hr:EmployeeTraining ;
+    hr:certificationNumber "CERT-PY-2023-034"^^xsd:string ;
+    hr:completionDate "2023-07-01"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/2> ;
+    hr:createdDate "2023-05-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:employeeTrainingId 7 ;
+    hr:enrollmentDate "2023-05-15"^^xsd:date ;
+    hr:score 87.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/8> a hr:EmployeeTraining ;
+    hr:certificationNumber "PMP-2022-1234"^^xsd:string ;
+    hr:comments "PMP certification achieved"^^xsd:string ;
+    hr:completionDate "2022-10-30"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/5> ;
+    hr:createdDate "2022-08-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:employeeTrainingId 8 ;
+    hr:enrollmentDate "2022-08-01"^^xsd:date ;
+    hr:expirationDate "2027-10-30"^^xsd:date ;
+    hr:score 91.0 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/employeetraining/9> a hr:EmployeeTraining ;
+    hr:comments "Excellent leadership qualities"^^xsd:string ;
+    hr:completionDate "2023-03-20"^^xsd:date ;
+    hr:course <http://example.org/hr/trainingcourse/3> ;
+    hr:createdDate "2023-02-01T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:employeeTrainingId 9 ;
+    hr:enrollmentDate "2023-02-01"^^xsd:date ;
+    hr:score 93.5 ;
+    hr:status "Completed"^^xsd:string .
+
+<http://example.org/hr/performancereview/1> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-06-20T14:30:00"^^xsd:dateTime ;
+    hr:createdDate "2024-06-15T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Lead major architecture redesign project"^^xsd:string ;
+    hr:improvementComments "Could improve documentation practices."^^xsd:string ;
+    hr:overallRating 4.5 ;
+    hr:reviewDate "2024-06-15"^^xsd:date ;
+    hr:reviewId 1 ;
+    hr:reviewPeriodEnd "2024-05-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-06-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Excellent technical skills and leadership. Great mentor to junior developers."^^xsd:string .
+
+<http://example.org/hr/performancereview/10> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-02-15T14:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-02-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/13> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Expand territory by 25%"^^xsd:string ;
+    hr:improvementComments "Could improve negotiation skills."^^xsd:string ;
+    hr:overallRating 3.75 ;
+    hr:reviewDate "2024-02-10"^^xsd:date ;
+    hr:reviewId 10 ;
+    hr:reviewPeriodEnd "2024-01-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-08-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/12> ;
+    hr:strengthsComments "Good prospecting skills and product knowledge."^^xsd:string .
+
+<http://example.org/hr/performancereview/11> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-11-28T10:30:00"^^xsd:dateTime ;
+    hr:createdDate "2024-11-25T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Mentor two junior sales representatives"^^xsd:string ;
+    hr:overallRating 4.2 ;
+    hr:reviewDate "2024-11-25"^^xsd:date ;
+    hr:reviewId 11 ;
+    hr:reviewPeriodEnd "2024-10-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-11-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/12> ;
+    hr:strengthsComments "Excellent client management and consistent performer."^^xsd:string .
+
+<http://example.org/hr/performancereview/12> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-09-25T13:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-09-20T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Launch three major campaigns"^^xsd:string ;
+    hr:improvementComments "Could improve campaign analytics and ROI tracking."^^xsd:string ;
+    hr:overallRating 3.85 ;
+    hr:reviewDate "2024-09-20"^^xsd:date ;
+    hr:reviewId 12 ;
+    hr:reviewPeriodEnd "2024-08-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-09-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/15> ;
+    hr:strengthsComments "Creative approach and good understanding of market."^^xsd:string .
+
+<http://example.org/hr/performancereview/13> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-07-15T11:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-07-10T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/17> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Improve customer satisfaction scores"^^xsd:string ;
+    hr:improvementComments "Needs to reduce response times."^^xsd:string ;
+    hr:overallRating 3.5 ;
+    hr:reviewDate "2024-07-10"^^xsd:date ;
+    hr:reviewId 13 ;
+    hr:reviewPeriodEnd "2024-06-30"^^xsd:date ;
+    hr:reviewPeriodStart "2024-01-01"^^xsd:date ;
+    hr:strengthsComments "Friendly demeanor and good problem-solving."^^xsd:string .
+
+<http://example.org/hr/performancereview/14> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-06-20T15:00:00"^^xsd:dateTime ;
+    hr:createdDate "2023-06-15T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Establish best practices documentation"^^xsd:string ;
+    hr:improvementComments "Could delegate more effectively."^^xsd:string ;
+    hr:overallRating 4.3 ;
+    hr:reviewDate "2023-06-15"^^xsd:date ;
+    hr:reviewId 14 ;
+    hr:reviewPeriodEnd "2023-05-31"^^xsd:date ;
+    hr:reviewPeriodStart "2022-06-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Strong technical leadership and project management."^^xsd:string .
+
+<http://example.org/hr/performancereview/15> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-03-25T10:00:00"^^xsd:dateTime ;
+    hr:createdDate "2023-03-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Reduce employee turnover by 15%"^^xsd:string ;
+    hr:overallRating 4.0 ;
+    hr:reviewDate "2023-03-20"^^xsd:date ;
+    hr:reviewId 15 ;
+    hr:reviewPeriodEnd "2023-02-28"^^xsd:date ;
+    hr:reviewPeriodStart "2022-03-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Effective communication and team building."^^xsd:string .
+
+<http://example.org/hr/performancereview/16> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-02-28T14:00:00"^^xsd:dateTime ;
+    hr:createdDate "2023-02-25T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Complete certification in cloud technologies"^^xsd:string ;
+    hr:improvementComments "Could take on more challenging assignments."^^xsd:string ;
+    hr:overallRating 3.9 ;
+    hr:reviewDate "2023-02-25"^^xsd:date ;
+    hr:reviewId 16 ;
+    hr:reviewPeriodEnd "2023-01-31"^^xsd:date ;
+    hr:reviewPeriodStart "2022-02-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Consistent quality and good collaboration."^^xsd:string .
+
+<http://example.org/hr/performancereview/17> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-10-20T11:00:00"^^xsd:dateTime ;
+    hr:createdDate "2023-10-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Automate monthly reporting process"^^xsd:string ;
+    hr:overallRating 3.95 ;
+    hr:reviewDate "2023-10-15"^^xsd:date ;
+    hr:reviewId 17 ;
+    hr:reviewPeriodEnd "2023-09-30"^^xsd:date ;
+    hr:reviewPeriodStart "2022-10-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/8> ;
+    hr:strengthsComments "Accurate analysis and thorough reporting."^^xsd:string .
+
+<http://example.org/hr/performancereview/18> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-08-25T13:30:00"^^xsd:dateTime ;
+    hr:createdDate "2023-08-20T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Complete sales training program"^^xsd:string ;
+    hr:improvementComments "Needs to improve product knowledge and sales techniques."^^xsd:string ;
+    hr:overallRating 3.4 ;
+    hr:reviewDate "2023-08-20"^^xsd:date ;
+    hr:reviewId 18 ;
+    hr:reviewPeriodEnd "2023-07-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-02-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/12> ;
+    hr:strengthsComments "Shows promise and eagerness to learn."^^xsd:string .
+
+<http://example.org/hr/performancereview/19> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-11-30T09:30:00"^^xsd:dateTime ;
+    hr:createdDate "2023-11-25T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Expand into new market segment"^^xsd:string ;
+    hr:overallRating 4.1 ;
+    hr:reviewDate "2023-11-25"^^xsd:date ;
+    hr:reviewId 19 ;
+    hr:reviewPeriodEnd "2023-10-31"^^xsd:date ;
+    hr:reviewPeriodStart "2022-11-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/12> ;
+    hr:strengthsComments "Strong performer with excellent client relationships."^^xsd:string .
+
+<http://example.org/hr/performancereview/2> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-03-25T11:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-03-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Implement new HRIS system"^^xsd:string ;
+    hr:overallRating 4.2 ;
+    hr:reviewDate "2024-03-20"^^xsd:date ;
+    hr:reviewId 2 ;
+    hr:reviewPeriodEnd "2024-02-29"^^xsd:date ;
+    hr:reviewPeriodStart "2023-03-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Outstanding people management and strategic thinking."^^xsd:string .
+
+<http://example.org/hr/performancereview/20> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2023-09-25T14:30:00"^^xsd:dateTime ;
+    hr:createdDate "2023-09-20T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Lead major product launch campaign"^^xsd:string ;
+    hr:improvementComments "Could improve project management abilities."^^xsd:string ;
+    hr:overallRating 3.7 ;
+    hr:reviewDate "2023-09-20"^^xsd:date ;
+    hr:reviewId 20 ;
+    hr:reviewPeriodEnd "2023-08-31"^^xsd:date ;
+    hr:reviewPeriodStart "2022-09-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/15> ;
+    hr:strengthsComments "Good creative skills and team collaboration."^^xsd:string .
+
+<http://example.org/hr/performancereview/3> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-09-18T15:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-09-15T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Complete two major feature implementations"^^xsd:string ;
+    hr:improvementComments "Needs to improve time management on large projects."^^xsd:string ;
+    hr:overallRating 3.8 ;
+    hr:reviewDate "2024-09-15"^^xsd:date ;
+    hr:reviewId 3 ;
+    hr:reviewPeriodEnd "2024-08-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-09-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Strong coding fundamentals and eagerness to learn."^^xsd:string .
+
+<http://example.org/hr/performancereview/4> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-02-28T13:30:00"^^xsd:dateTime ;
+    hr:createdDate "2024-02-25T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Lead API integration project"^^xsd:string ;
+    hr:improvementComments "Could take more initiative on complex problems."^^xsd:string ;
+    hr:overallRating 4.0 ;
+    hr:reviewDate "2024-02-25"^^xsd:date ;
+    hr:reviewId 4 ;
+    hr:reviewPeriodEnd "2024-01-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-02-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Reliable team player with solid technical abilities."^^xsd:string .
+
+<http://example.org/hr/performancereview/5> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-01-22T10:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-01-20T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Improve test coverage to 80%"^^xsd:string ;
+    hr:improvementComments "Needs to work on code quality and testing practices."^^xsd:string ;
+    hr:overallRating 3.5 ;
+    hr:reviewDate "2024-01-20"^^xsd:date ;
+    hr:reviewId 5 ;
+    hr:reviewPeriodEnd "2023-12-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-07-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/5> ;
+    hr:strengthsComments "Good technical foundation and collaborative approach."^^xsd:string .
+
+<http://example.org/hr/performancereview/6> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-04-15T14:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-04-10T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Develop comprehensive training program"^^xsd:string ;
+    hr:overallRating 4.3 ;
+    hr:reviewDate "2024-04-10"^^xsd:date ;
+    hr:reviewId 6 ;
+    hr:reviewPeriodEnd "2024-03-31"^^xsd:date ;
+    hr:reviewPeriodStart "2023-10-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/2> ;
+    hr:strengthsComments "Excellent at employee relations and conflict resolution."^^xsd:string .
+
+<http://example.org/hr/performancereview/7> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-10-18T11:30:00"^^xsd:dateTime ;
+    hr:createdDate "2024-10-15T09:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Lead quarterly financial reporting process"^^xsd:string ;
+    hr:improvementComments "Could improve presentation skills."^^xsd:string ;
+    hr:overallRating 4.1 ;
+    hr:reviewDate "2024-10-15"^^xsd:date ;
+    hr:reviewId 7 ;
+    hr:reviewPeriodEnd "2024-09-30"^^xsd:date ;
+    hr:reviewPeriodStart "2023-10-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/8> ;
+    hr:strengthsComments "Strong analytical skills and attention to detail."^^xsd:string .
+
+<http://example.org/hr/performancereview/8> a hr:PerformanceReview ;
+    hr:acknowledgedDate "2024-03-10T15:00:00"^^xsd:dateTime ;
+    hr:createdDate "2024-03-05T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:employeeAcknowledged true ;
+    hr:goals "Develop forecasting model"^^xsd:string ;
+    hr:improvementComments "Needs to be more proactive in identifying issues."^^xsd:string ;
+    hr:overallRating 3.9 ;
+    hr:reviewDate "2024-03-05"^^xsd:date ;
+    hr:reviewId 8 ;
+    hr:reviewPeriodEnd "2024-02-29"^^xsd:date ;
+    hr:reviewPeriodStart "2023-03-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/8> ;
+    hr:strengthsComments "Solid financial analysis and reliable work product."^^xsd:string .
+
+<http://example.org/hr/performancereview/9> a hr:PerformanceReview ;
+    hr:createdDate "2024-08-20T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:goals "Achieve 120% of sales target"^^xsd:string ;
+    hr:improvementComments "Needs to improve closing techniques and follow-up."^^xsd:string ;
+    hr:overallRating 3.6 ;
+    hr:reviewDate "2024-08-20"^^xsd:date ;
+    hr:reviewId 9 ;
+    hr:reviewPeriodEnd "2024-07-31"^^xsd:date ;
+    hr:reviewPeriodStart "2024-02-01"^^xsd:date ;
+    hr:reviewer <http://example.org/hr/employee/12> ;
+    hr:strengthsComments "Enthusiastic and good customer relationship building."^^xsd:string .
+
+<http://example.org/hr/position/16> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Coordinates operational activities"^^xsd:string ;
+    hr:jobLevel 3 ;
+    hr:maxSalary 70000.0 ;
+    hr:minSalary 50000.0 ;
+    hr:positionCode "OPS-COORD"^^xsd:string ;
+    hr:positionId 16 ;
+    hr:positionTitle "Operations Coordinator"^^xsd:string .
+
+<http://example.org/hr/position/20> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Analyzes data and creates visualizations"^^xsd:string ;
+    hr:jobLevel 3 ;
+    hr:maxSalary 85000.0 ;
+    hr:minSalary 60000.0 ;
+    hr:positionCode "DATA-ANALYST"^^xsd:string ;
+    hr:positionId 20 ;
+    hr:positionTitle "Data Analyst"^^xsd:string .
+
+<http://example.org/hr/position/4> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Technical lead for development teams"^^xsd:string ;
+    hr:jobLevel 6 ;
+    hr:maxSalary 160000.0 ;
+    hr:minSalary 120000.0 ;
+    hr:positionCode "LEAD-SWE"^^xsd:string ;
+    hr:positionId 4 ;
+    hr:positionTitle "Lead Software Engineer"^^xsd:string .
+
+<http://example.org/hr/salary/1> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2018-06-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:endDate "2020-06-01"^^xsd:date ;
+    hr:salaryAmount 72000.0 ;
+    hr:salaryId 1 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/10> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Merit Increase"^^xsd:string ;
+    hr:createdDate "2021-02-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2021-02-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:salaryAmount 80000.0 ;
+    hr:salaryId 10 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/11> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2014-11-05T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2014-11-05"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:salaryAmount 145000.0 ;
+    hr:salaryId 11 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/12> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2020-01-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2020-01-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:salaryAmount 74000.0 ;
+    hr:salaryId 12 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/13> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/2> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2021-04-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2021-04-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:salaryAmount 55000.0 ;
+    hr:salaryId 13 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/14> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2012-07-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2012-07-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:endDate "2018-07-20"^^xsd:date ;
+    hr:salaryAmount 88000.0 ;
+    hr:salaryId 14 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/15> a hr:Salary ;
+    hr:changeReason "Promotion"^^xsd:string ;
+    hr:createdDate "2018-07-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2018-07-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:endDate "2022-07-20"^^xsd:date ;
+    hr:salaryAmount 135000.0 ;
+    hr:salaryId 15 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/16> a hr:Salary ;
+    hr:changeReason "Annual Raise"^^xsd:string ;
+    hr:createdDate "2022-07-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2022-07-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:salaryAmount 148000.0 ;
+    hr:salaryId 16 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/17> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/8> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2019-10-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2019-10-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:salaryAmount 68000.0 ;
+    hr:salaryId 17 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/18> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/8> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2018-03-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2018-03-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:endDate "2022-03-01"^^xsd:date ;
+    hr:salaryAmount 70000.0 ;
+    hr:salaryId 18 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/19> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/8> ;
+    hr:changeReason "Merit Increase"^^xsd:string ;
+    hr:createdDate "2022-03-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2022-03-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:salaryAmount 77000.0 ;
+    hr:salaryId 19 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/2> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Promotion"^^xsd:string ;
+    hr:createdDate "2020-06-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2020-06-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:endDate "2023-06-01"^^xsd:date ;
+    hr:salaryAmount 95000.0 ;
+    hr:salaryId 2 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/20> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/12> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2020-08-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2020-08-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:salaryAmount 48000.0 ;
+    hr:salaryId 20 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/21> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2016-05-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2016-05-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:endDate "2020-05-10"^^xsd:date ;
+    hr:salaryAmount 68000.0 ;
+    hr:salaryId 21 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/22> a hr:Salary ;
+    hr:changeReason "Promotion"^^xsd:string ;
+    hr:createdDate "2020-05-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2020-05-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:endDate "2024-05-10"^^xsd:date ;
+    hr:salaryAmount 98000.0 ;
+    hr:salaryId 22 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/23> a hr:Salary ;
+    hr:changeReason "Annual Raise"^^xsd:string ;
+    hr:createdDate "2024-05-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2024-05-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:salaryAmount 105000.0 ;
+    hr:salaryId 23 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/24> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/12> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2019-02-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2019-02-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/13> ;
+    hr:salaryAmount 52000.0 ;
+    hr:salaryId 24 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/25> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/12> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2017-11-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2017-11-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:salaryAmount 72000.0 ;
+    hr:salaryId 25 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/26> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2020-06-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2020-06-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:endDate "2023-06-01"^^xsd:date ;
+    hr:salaryAmount 60000.0 ;
+    hr:salaryId 26 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/27> a hr:Salary ;
+    hr:changeReason "Promotion"^^xsd:string ;
+    hr:createdDate "2023-06-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2023-06-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:salaryAmount 90000.0 ;
+    hr:salaryId 27 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/28> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/15> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2017-09-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2017-09-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:salaryAmount 62000.0 ;
+    hr:salaryId 28 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/29> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2021-07-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2021-07-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/17> ;
+    hr:salaryAmount 42000.0 ;
+    hr:salaryId 29 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/3> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Annual Raise"^^xsd:string ;
+    hr:createdDate "2023-06-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2023-06-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:salaryAmount 102000.0 ;
+    hr:salaryId 3 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/30> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2013-04-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2013-04-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/18> ;
+    hr:salaryAmount 95000.0 ;
+    hr:salaryId 30 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/31> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2019-12-01T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2019-12-01"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/19> ;
+    hr:salaryAmount 102000.0 ;
+    hr:salaryId 31 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/32> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2018-08-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2018-08-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/20> ;
+    hr:endDate "2024-11-30"^^xsd:date ;
+    hr:salaryAmount 96000.0 ;
+    hr:salaryId 32 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/4> a hr:Salary ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2015-03-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:endDate "2019-03-15"^^xsd:date ;
+    hr:salaryAmount 52000.0 ;
+    hr:salaryId 4 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/5> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Promotion"^^xsd:string ;
+    hr:createdDate "2019-03-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2019-03-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:endDate "2023-03-15"^^xsd:date ;
+    hr:salaryAmount 85000.0 ;
+    hr:salaryId 5 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/6> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Annual Raise"^^xsd:string ;
+    hr:createdDate "2023-03-15T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2023-03-15"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:salaryAmount 92000.0 ;
+    hr:salaryId 6 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/7> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2019-09-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2019-09-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:endDate "2023-09-10"^^xsd:date ;
+    hr:salaryAmount 58000.0 ;
+    hr:salaryId 7 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/8> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Annual Raise"^^xsd:string ;
+    hr:createdDate "2023-09-10T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2023-09-10"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:salaryAmount 62000.0 ;
+    hr:salaryId 8 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/salary/9> a hr:Salary ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:changeReason "Initial Hire"^^xsd:string ;
+    hr:createdDate "2017-02-20T09:00:00"^^xsd:dateTime ;
+    hr:effectiveDate "2017-02-20"^^xsd:date ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:endDate "2021-02-20"^^xsd:date ;
+    hr:salaryAmount 73000.0 ;
+    hr:salaryId 9 ;
+    hr:salaryType "Annual"^^xsd:string .
+
+<http://example.org/hr/timeoffrequest/1> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-06-02T14:15:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:comments "Summer vacation to Hawaii"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:endDate "2024-07-05"^^xsd:date ;
+    hr:requestDate "2024-06-01T10:30:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-07-01"^^xsd:date ;
+    hr:timeOffRequestId 1 ;
+    hr:totalDays 5.0 .
+
+<http://example.org/hr/timeoffrequest/10> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-09-11T09:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/8> ;
+    hr:comments "DMV appointment"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/9> ;
+    hr:endDate "2024-09-20"^^xsd:date ;
+    hr:requestDate "2024-09-10T15:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Personal"^^xsd:string ;
+    hr:startDate "2024-09-20"^^xsd:date ;
+    hr:timeOffRequestId 10 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/11> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-05-21T14:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/8> ;
+    hr:comments "Family reunion"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/10> ;
+    hr:endDate "2024-07-30"^^xsd:date ;
+    hr:requestDate "2024-05-20T10:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-07-20"^^xsd:date ;
+    hr:timeOffRequestId 11 ;
+    hr:totalDays 9.0 .
+
+<http://example.org/hr/timeoffrequest/12> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-10-25T08:30:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/12> ;
+    hr:comments "Cold/fever"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/11> ;
+    hr:endDate "2024-10-26"^^xsd:date ;
+    hr:requestDate "2024-10-25T08:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Sick"^^xsd:string ;
+    hr:startDate "2024-10-25"^^xsd:date ;
+    hr:timeOffRequestId 12 ;
+    hr:totalDays 2.0 .
+
+<http://example.org/hr/timeoffrequest/13> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-10-29T10:00:00"^^xsd:dateTime ;
+    hr:comments "Thanksgiving"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/12> ;
+    hr:endDate "2024-11-29"^^xsd:date ;
+    hr:requestDate "2024-10-28T09:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-11-28"^^xsd:date ;
+    hr:timeOffRequestId 13 ;
+    hr:totalDays 2.0 .
+
+<http://example.org/hr/timeoffrequest/14> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-12-02T09:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/12> ;
+    hr:comments "Insufficient notice"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/13> ;
+    hr:endDate "2024-12-05"^^xsd:date ;
+    hr:requestDate "2024-12-01T14:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Denied"^^xsd:string ;
+    hr:requestType "Personal"^^xsd:string ;
+    hr:startDate "2024-12-05"^^xsd:date ;
+    hr:timeOffRequestId 14 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/15> a hr:TimeOffRequest ;
+    hr:employee <http://example.org/hr/employee/14> ;
+    hr:endDate "2025-02-21"^^xsd:date ;
+    hr:requestDate "2024-12-20T11:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Pending"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2025-02-14"^^xsd:date ;
+    hr:timeOffRequestId 15 ;
+    hr:totalDays 6.0 .
+
+<http://example.org/hr/timeoffrequest/16> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-09-15T07:30:00"^^xsd:dateTime ;
+    hr:comments "Migraine"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/15> ;
+    hr:endDate "2024-09-15"^^xsd:date ;
+    hr:requestDate "2024-09-15T07:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Sick"^^xsd:string ;
+    hr:startDate "2024-09-15"^^xsd:date ;
+    hr:timeOffRequestId 16 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/17> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-08-16T14:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/15> ;
+    hr:comments "Anniversary trip"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/16> ;
+    hr:endDate "2024-10-10"^^xsd:date ;
+    hr:requestDate "2024-08-15T10:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-10-01"^^xsd:date ;
+    hr:timeOffRequestId 17 ;
+    hr:totalDays 8.0 .
+
+<http://example.org/hr/timeoffrequest/18> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-11-02T09:00:00"^^xsd:dateTime ;
+    hr:comments "Parent teacher conference"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/17> ;
+    hr:endDate "2024-11-12"^^xsd:date ;
+    hr:requestDate "2024-11-01T13:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Personal"^^xsd:string ;
+    hr:startDate "2024-11-12"^^xsd:date ;
+    hr:timeOffRequestId 18 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/19> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-04-21T11:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/18> ;
+    hr:endDate "2024-06-28"^^xsd:date ;
+    hr:requestDate "2024-04-20T10:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-06-15"^^xsd:date ;
+    hr:timeOffRequestId 19 ;
+    hr:totalDays 10.0 .
+
+<http://example.org/hr/timeoffrequest/2> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-11-16T11:30:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:comments "Holiday vacation"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/1> ;
+    hr:endDate "2024-12-31"^^xsd:date ;
+    hr:requestDate "2024-11-15T09:20:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-12-23"^^xsd:date ;
+    hr:timeOffRequestId 2 ;
+    hr:totalDays 7.0 .
+
+<http://example.org/hr/timeoffrequest/20> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-10-16T10:00:00"^^xsd:dateTime ;
+    hr:comments "Extended leave for family care"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/19> ;
+    hr:endDate "2024-12-31"^^xsd:date ;
+    hr:requestDate "2024-10-15T14:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Unpaid"^^xsd:string ;
+    hr:startDate "2024-11-01"^^xsd:date ;
+    hr:timeOffRequestId 20 ;
+    hr:totalDays 44.0 .
+
+<http://example.org/hr/timeoffrequest/3> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-10-10T08:30:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:comments "Flu symptoms"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/2> ;
+    hr:endDate "2024-10-11"^^xsd:date ;
+    hr:requestDate "2024-10-10T08:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Sick"^^xsd:string ;
+    hr:startDate "2024-10-10"^^xsd:date ;
+    hr:timeOffRequestId 3 ;
+    hr:totalDays 2.0 .
+
+<http://example.org/hr/timeoffrequest/4> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-08-02T09:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:comments "Personal appointment"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/3> ;
+    hr:endDate "2024-08-15"^^xsd:date ;
+    hr:requestDate "2024-08-01T14:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Personal"^^xsd:string ;
+    hr:startDate "2024-08-15"^^xsd:date ;
+    hr:timeOffRequestId 4 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/5> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-07-21T15:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/5> ;
+    hr:comments "European trip"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/4> ;
+    hr:endDate "2024-09-15"^^xsd:date ;
+    hr:requestDate "2024-07-20T10:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-09-05"^^xsd:date ;
+    hr:timeOffRequestId 5 ;
+    hr:totalDays 9.0 .
+
+<http://example.org/hr/timeoffrequest/6> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-06-19T16:30:00"^^xsd:dateTime ;
+    hr:comments "Family emergency"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/5> ;
+    hr:endDate "2024-06-23"^^xsd:date ;
+    hr:requestDate "2024-06-19T16:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Bereavement"^^xsd:string ;
+    hr:startDate "2024-06-20"^^xsd:date ;
+    hr:timeOffRequestId 6 ;
+    hr:totalDays 3.0 .
+
+<http://example.org/hr/timeoffrequest/7> a hr:TimeOffRequest ;
+    hr:comments "Winter vacation"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/6> ;
+    hr:endDate "2025-01-17"^^xsd:date ;
+    hr:requestDate "2024-12-10T11:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Pending"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2025-01-10"^^xsd:date ;
+    hr:timeOffRequestId 7 ;
+    hr:totalDays 6.0 .
+
+<http://example.org/hr/timeoffrequest/8> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-11-05T08:00:00"^^xsd:dateTime ;
+    hr:approvedBy <http://example.org/hr/employee/2> ;
+    hr:comments "Doctor appointment"^^xsd:string ;
+    hr:employee <http://example.org/hr/employee/7> ;
+    hr:endDate "2024-11-05"^^xsd:date ;
+    hr:requestDate "2024-11-05T07:30:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Sick"^^xsd:string ;
+    hr:startDate "2024-11-05"^^xsd:date ;
+    hr:timeOffRequestId 8 ;
+    hr:totalDays 1.0 .
+
+<http://example.org/hr/timeoffrequest/9> a hr:TimeOffRequest ;
+    hr:approvalDate "2024-06-16T10:00:00"^^xsd:dateTime ;
+    hr:employee <http://example.org/hr/employee/8> ;
+    hr:endDate "2024-08-14"^^xsd:date ;
+    hr:requestDate "2024-06-15T13:00:00"^^xsd:dateTime ;
+    hr:requestStatus "Approved"^^xsd:string ;
+    hr:requestType "Vacation"^^xsd:string ;
+    hr:startDate "2024-08-01"^^xsd:date ;
+    hr:timeOffRequestId 9 ;
+    hr:totalDays 10.0 .
+
+<http://example.org/hr/trainingcourse/10> a hr:TrainingCourse ;
+    hr:cost 600.0 ;
+    hr:courseCode "DATA101"^^xsd:string ;
+    hr:courseId 10 ;
+    hr:courseName "Data Analytics Fundamentals"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Introduction to data analysis and visualization"^^xsd:string ;
+    hr:durationHours 20.0 ;
+    hr:isActive true ;
+    hr:provider "Coursera"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/11> a hr:TrainingCourse ;
+    hr:cost 950.0 ;
+    hr:courseCode "AGILE101"^^xsd:string ;
+    hr:courseId 11 ;
+    hr:courseName "Agile and Scrum Methodology"^^xsd:string ;
+    hr:createdDate "2021-06-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Agile project management and Scrum framework"^^xsd:string ;
+    hr:durationHours 16.0 ;
+    hr:isActive true ;
+    hr:provider "Scrum Alliance"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/12> a hr:TrainingCourse ;
+    hr:cost 1800.0 ;
+    hr:courseCode "SEC101"^^xsd:string ;
+    hr:courseId 12 ;
+    hr:courseName "Cybersecurity Essentials"^^xsd:string ;
+    hr:createdDate "2021-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Introduction to cybersecurity principles"^^xsd:string ;
+    hr:durationHours 24.0 ;
+    hr:isActive true ;
+    hr:provider "SANS Institute"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/9> a hr:TrainingCourse ;
+    hr:cost 350.0 ;
+    hr:courseCode "CS101"^^xsd:string ;
+    hr:courseId 9 ;
+    hr:courseName "Customer Service Excellence"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Best practices in customer service"^^xsd:string ;
+    hr:durationHours 8.0 ;
+    hr:isActive true ;
+    hr:provider "Service Quality Institute"^^xsd:string .
+
+<http://example.org/hr/benefit/4> a hr:Benefit ;
+    hr:benefitId 4 ;
+    hr:benefitName "Vision Insurance"^^xsd:string ;
+    hr:benefitType "Vision"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Vision care including eye exams and glasses"^^xsd:string ;
+    hr:employeeCost 10.0 ;
+    hr:employerCost 25.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/department/6> a hr:Department ;
+    hr:budget 450000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "OPS"^^xsd:string ;
+    hr:departmentId 6 ;
+    hr:departmentName "Operations"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/18> ;
+    hr:modifiedDate "2024-10-18T09:30:00"^^xsd:dateTime .
+
+<http://example.org/hr/department/7> a hr:Department ;
+    hr:budget 200000.0 ;
+    hr:createdDate "2021-03-15T10:00:00"^^xsd:dateTime ;
+    hr:departmentCode "CS"^^xsd:string ;
+    hr:departmentId 7 ;
+    hr:departmentName "Customer Support"^^xsd:string ;
+    hr:modifiedDate "2024-08-22T15:00:00"^^xsd:dateTime .
+
+<http://example.org/hr/department/8> a hr:Department ;
+    hr:budget 550000.0 ;
+    hr:createdDate "2021-06-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "RND"^^xsd:string ;
+    hr:departmentId 8 ;
+    hr:departmentName "Research and Development"^^xsd:string ;
+    hr:modifiedDate "2024-09-30T12:00:00"^^xsd:dateTime .
+
+<http://example.org/hr/position/1> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Entry-level software development position"^^xsd:string ;
+    hr:jobLevel 2 ;
+    hr:maxSalary 75000.0 ;
+    hr:minSalary 55000.0 ;
+    hr:positionCode "JR-SWE"^^xsd:string ;
+    hr:positionId 1 ;
+    hr:positionTitle "Junior Software Developer"^^xsd:string .
+
+<http://example.org/hr/position/10> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Directs all finance operations"^^xsd:string ;
+    hr:jobLevel 7 ;
+    hr:maxSalary 170000.0 ;
+    hr:minSalary 120000.0 ;
+    hr:positionCode "FIN-DIR"^^xsd:string ;
+    hr:positionId 10 ;
+    hr:positionTitle "Finance Director"^^xsd:string .
+
+<http://example.org/hr/position/13> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Manages sales team and territory"^^xsd:string ;
+    hr:jobLevel 6 ;
+    hr:maxSalary 130000.0 ;
+    hr:minSalary 90000.0 ;
+    hr:positionCode "SALES-MGR"^^xsd:string ;
+    hr:positionId 13 ;
+    hr:positionTitle "Sales Manager"^^xsd:string .
+
+<http://example.org/hr/position/15> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Oversees marketing strategy and team"^^xsd:string ;
+    hr:jobLevel 6 ;
+    hr:maxSalary 120000.0 ;
+    hr:minSalary 85000.0 ;
+    hr:positionCode "MKT-MGR"^^xsd:string ;
+    hr:positionId 15 ;
+    hr:positionTitle "Marketing Manager"^^xsd:string .
+
+<http://example.org/hr/position/17> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Manages operations and logistics"^^xsd:string ;
+    hr:jobLevel 6 ;
+    hr:maxSalary 115000.0 ;
+    hr:minSalary 80000.0 ;
+    hr:positionCode "OPS-MGR"^^xsd:string ;
+    hr:positionId 17 ;
+    hr:positionTitle "Operations Manager"^^xsd:string .
+
+<http://example.org/hr/position/18> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Provides customer support via phone and email"^^xsd:string ;
+    hr:jobLevel 2 ;
+    hr:maxSalary 55000.0 ;
+    hr:minSalary 40000.0 ;
+    hr:positionCode "CS-SPEC"^^xsd:string ;
+    hr:positionId 18 ;
+    hr:positionTitle "Customer Support Specialist"^^xsd:string .
+
+<http://example.org/hr/position/19> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Conducts research and development projects"^^xsd:string ;
+    hr:jobLevel 5 ;
+    hr:maxSalary 130000.0 ;
+    hr:minSalary 90000.0 ;
+    hr:positionCode "RESEARCH-SCI"^^xsd:string ;
+    hr:positionId 19 ;
+    hr:positionTitle "Research Scientist"^^xsd:string .
+
+<http://example.org/hr/position/5> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Manages engineering department and teams"^^xsd:string ;
+    hr:jobLevel 7 ;
+    hr:maxSalary 180000.0 ;
+    hr:minSalary 130000.0 ;
+    hr:positionCode "ENG-MGR"^^xsd:string ;
+    hr:positionId 5 ;
+    hr:positionTitle "Engineering Manager"^^xsd:string .
+
+<http://example.org/hr/position/7> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Manages HR department operations"^^xsd:string ;
+    hr:jobLevel 6 ;
+    hr:maxSalary 110000.0 ;
+    hr:minSalary 80000.0 ;
+    hr:positionCode "HR-MGR"^^xsd:string ;
+    hr:positionId 7 ;
+    hr:positionTitle "HR Manager"^^xsd:string .
+
+<http://example.org/hr/position/9> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Senior financial analysis and strategic planning"^^xsd:string ;
+    hr:jobLevel 5 ;
+    hr:maxSalary 115000.0 ;
+    hr:minSalary 85000.0 ;
+    hr:positionCode "SR-FIN-ANALYST"^^xsd:string ;
+    hr:positionId 9 ;
+    hr:positionTitle "Senior Financial Analyst"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/15> a hr:TrainingCourse ;
+    hr:cost 1600.0 ;
+    hr:courseCode "FIN301"^^xsd:string ;
+    hr:courseId 15 ;
+    hr:courseName "Financial Analysis and Modeling"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Advanced financial modeling techniques"^^xsd:string ;
+    hr:durationHours 32.0 ;
+    hr:isActive true ;
+    hr:provider "Corporate Finance Institute"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/4> a hr:TrainingCourse ;
+    hr:cost 200.0 ;
+    hr:courseCode "SAFE100"^^xsd:string ;
+    hr:courseId 4 ;
+    hr:courseName "Workplace Safety"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Workplace safety regulations and best practices"^^xsd:string ;
+    hr:durationHours 8.0 ;
+    hr:isActive true ;
+    hr:provider "OSHA Training"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/5> a hr:TrainingCourse ;
+    hr:cost 2500.0 ;
+    hr:courseCode "PMP301"^^xsd:string ;
+    hr:courseId 5 ;
+    hr:courseName "Project Management Professional"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "PMP certification preparation course"^^xsd:string ;
+    hr:durationHours 40.0 ;
+    hr:isActive true ;
+    hr:provider "PMI"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/8> a hr:TrainingCourse ;
+    hr:cost 1500.0 ;
+    hr:courseCode "AWS201"^^xsd:string ;
+    hr:courseId 8 ;
+    hr:courseName "Cloud Computing with AWS"^^xsd:string ;
+    hr:createdDate "2021-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "AWS fundamentals and architecture"^^xsd:string ;
+    hr:durationHours 24.0 ;
+    hr:isActive true ;
+    hr:provider "Amazon Web Services"^^xsd:string .
+
+<http://example.org/hr/employee/20> a hr:Employee ;
+    hr:address "957 Oak Place"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2018-08-20T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1985-05-16"^^xsd:date ;
+    hr:email "brian.king@example.com"^^xsd:string ;
+    hr:emergencyContactName "Laura King"^^xsd:string ;
+    hr:emergencyContactPhone "555-0220"^^xsd:string ;
+    hr:employeeId 20 ;
+    hr:employeeStatus "Terminated" ;
+    hr:firstName "Brian"^^xsd:string ;
+    hr:hireDate "2018-08-20"^^xsd:date ;
+    hr:lastName "King"^^xsd:string ;
+    hr:middleName "Michael"^^xsd:string ;
+    hr:modifiedDate "2024-12-01T09:00:00"^^xsd:dateTime ;
+    hr:phone "555-0120"^^xsd:string ;
+    hr:sSN "021-23-4568"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:terminationDate "2024-11-30"^^xsd:date ;
+    hr:zipCode "98109"^^xsd:string .
+
+<http://example.org/hr/position/11> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Client-facing sales position with commission"^^xsd:string ;
+    hr:jobLevel 2 ;
+    hr:maxSalary 70000.0 ;
+    hr:minSalary 45000.0 ;
+    hr:positionCode "SALES-REP"^^xsd:string ;
+    hr:positionId 11 ;
+    hr:positionTitle "Sales Representative"^^xsd:string .
+
+<http://example.org/hr/position/12> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Senior sales with major account management"^^xsd:string ;
+    hr:jobLevel 4 ;
+    hr:maxSalary 95000.0 ;
+    hr:minSalary 65000.0 ;
+    hr:positionCode "SR-SALES-REP"^^xsd:string ;
+    hr:positionId 12 ;
+    hr:positionTitle "Senior Sales Representative"^^xsd:string .
+
+<http://example.org/hr/position/14> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Digital marketing and campaign management"^^xsd:string ;
+    hr:jobLevel 3 ;
+    hr:maxSalary 80000.0 ;
+    hr:minSalary 55000.0 ;
+    hr:positionCode "MKT-SPEC"^^xsd:string ;
+    hr:positionId 14 ;
+    hr:positionTitle "Marketing Specialist"^^xsd:string .
+
+<http://example.org/hr/position/3> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Senior software development position with team leadership"^^xsd:string ;
+    hr:jobLevel 5 ;
+    hr:maxSalary 130000.0 ;
+    hr:minSalary 95000.0 ;
+    hr:positionCode "SR-SWE"^^xsd:string ;
+    hr:positionId 3 ;
+    hr:positionTitle "Senior Software Developer"^^xsd:string .
+
+<http://example.org/hr/position/6> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Human resources specialist for recruitment and employee relations"^^xsd:string ;
+    hr:jobLevel 3 ;
+    hr:maxSalary 70000.0 ;
+    hr:minSalary 50000.0 ;
+    hr:positionCode "HR-SPEC"^^xsd:string ;
+    hr:positionId 6 ;
+    hr:positionTitle "HR Specialist"^^xsd:string .
+
+<http://example.org/hr/position/8> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Analyzes financial data and prepares reports"^^xsd:string ;
+    hr:jobLevel 4 ;
+    hr:maxSalary 90000.0 ;
+    hr:minSalary 65000.0 ;
+    hr:positionCode "FIN-ANALYST"^^xsd:string ;
+    hr:positionId 8 ;
+    hr:positionTitle "Financial Analyst"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/1> a hr:TrainingCourse ;
+    hr:cost 500.0 ;
+    hr:courseCode "SQL101"^^xsd:string ;
+    hr:courseId 1 ;
+    hr:courseName "SQL Server Fundamentals"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Introduction to SQL Server database management"^^xsd:string ;
+    hr:durationHours 24.0 ;
+    hr:isActive true ;
+    hr:provider "Microsoft Learning"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/14> a hr:TrainingCourse ;
+    hr:cost 700.0 ;
+    hr:courseCode "MKT201"^^xsd:string ;
+    hr:courseId 14 ;
+    hr:courseName "Digital Marketing Strategy"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Comprehensive digital marketing strategies"^^xsd:string ;
+    hr:durationHours 16.0 ;
+    hr:isActive true ;
+    hr:provider "HubSpot Academy"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/2> a hr:TrainingCourse ;
+    hr:cost 750.0 ;
+    hr:courseCode "PY201"^^xsd:string ;
+    hr:courseId 2 ;
+    hr:courseName "Advanced Python Programming"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Advanced Python techniques and best practices"^^xsd:string ;
+    hr:durationHours 32.0 ;
+    hr:isActive true ;
+    hr:provider "Pluralsight"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/3> a hr:TrainingCourse ;
+    hr:cost 1200.0 ;
+    hr:courseCode "LEAD201"^^xsd:string ;
+    hr:courseId 3 ;
+    hr:courseName "Leadership Development"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Developing leadership and management skills"^^xsd:string ;
+    hr:durationHours 16.0 ;
+    hr:isActive true ;
+    hr:provider "Corporate Training Inc"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/6> a hr:TrainingCourse ;
+    hr:cost 400.0 ;
+    hr:courseCode "EXCEL201"^^xsd:string ;
+    hr:courseId 6 ;
+    hr:courseName "Advanced Excel for Business"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Advanced Excel formulas and data analysis"^^xsd:string ;
+    hr:durationHours 16.0 ;
+    hr:isActive true ;
+    hr:provider "LinkedIn Learning"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/7> a hr:TrainingCourse ;
+    hr:cost 800.0 ;
+    hr:courseCode "COMM101"^^xsd:string ;
+    hr:courseId 7 ;
+    hr:courseName "Effective Communication Skills"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Professional communication and presentation skills"^^xsd:string ;
+    hr:durationHours 12.0 ;
+    hr:isActive true ;
+    hr:provider "Dale Carnegie Training"^^xsd:string .
+
+<http://example.org/hr/benefit/3> a hr:Benefit ;
+    hr:benefitId 3 ;
+    hr:benefitName "Dental Insurance"^^xsd:string ;
+    hr:benefitType "Dental"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Full dental coverage including orthodontics"^^xsd:string ;
+    hr:employeeCost 25.0 ;
+    hr:employerCost 75.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/department/2> a hr:Department ;
+    hr:budget 250000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "HR"^^xsd:string ;
+    hr:departmentId 2 ;
+    hr:departmentName "Human Resources"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/2> ;
+    hr:modifiedDate "2024-06-10T11:20:00"^^xsd:dateTime .
+
+<http://example.org/hr/department/5> a hr:Department ;
+    hr:budget 400000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "MKT"^^xsd:string ;
+    hr:departmentId 5 ;
+    hr:departmentName "Marketing"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/15> ;
+    hr:modifiedDate "2024-11-20T13:10:00"^^xsd:dateTime .
+
+<http://example.org/hr/employee/19> a hr:Employee ;
+    hr:address "846 Maple Court"^^xsd:string ;
+    hr:city "Bellevue"^^xsd:string ;
+    hr:createdDate "2019-12-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1990-08-30"^^xsd:date ;
+    hr:email "karen.young@example.com"^^xsd:string ;
+    hr:emergencyContactName "Brian Young"^^xsd:string ;
+    hr:emergencyContactPhone "555-0219"^^xsd:string ;
+    hr:employeeId 19 ;
+    hr:employeeStatus "OnLeave" ;
+    hr:firstName "Karen"^^xsd:string ;
+    hr:hireDate "2019-12-01"^^xsd:date ;
+    hr:lastName "Young"^^xsd:string ;
+    hr:modifiedDate "2024-10-18T16:00:00"^^xsd:dateTime ;
+    hr:phone "555-0119"^^xsd:string ;
+    hr:sSN "920-12-3457"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98007"^^xsd:string .
+
+<http://example.org/hr/position/2> a hr:Position ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Mid-level software development position"^^xsd:string ;
+    hr:jobLevel 3 ;
+    hr:maxSalary 95000.0 ;
+    hr:minSalary 70000.0 ;
+    hr:positionCode "SWE"^^xsd:string ;
+    hr:positionId 2 ;
+    hr:positionTitle "Software Developer"^^xsd:string .
+
+<http://example.org/hr/benefit/5> a hr:Benefit ;
+    hr:benefitId 5 ;
+    hr:benefitName "401(k) Matching"^^xsd:string ;
+    hr:benefitType "Retirement"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Company matches up to 6% of salary"^^xsd:string ;
+    hr:isActive true .
+
+<http://example.org/hr/department/3> a hr:Department ;
+    hr:budget 350000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "FIN"^^xsd:string ;
+    hr:departmentId 3 ;
+    hr:departmentName "Finance"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/8> ;
+    hr:modifiedDate "2025-02-01T10:15:00"^^xsd:dateTime .
+
+<http://example.org/hr/employee/17> a hr:Employee ;
+    hr:address "624 Willow Street"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2021-07-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1993-01-26"^^xsd:date ;
+    hr:email "nancy.hall@example.com"^^xsd:string ;
+    hr:emergencyContactName "Steven Hall"^^xsd:string ;
+    hr:emergencyContactPhone "555-0217"^^xsd:string ;
+    hr:employeeId 17 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Nancy"^^xsd:string ;
+    hr:hireDate "2021-07-01"^^xsd:date ;
+    hr:lastName "Hall"^^xsd:string ;
+    hr:middleName "Lee"^^xsd:string ;
+    hr:modifiedDate "2024-09-22T10:35:00"^^xsd:dateTime ;
+    hr:phone "555-0117"^^xsd:string ;
+    hr:sSN "718-90-1235"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98108"^^xsd:string .
+
+<http://example.org/hr/employee/18> a hr:Employee ;
+    hr:address "735 Aspen Drive"^^xsd:string ;
+    hr:city "Tacoma"^^xsd:string ;
+    hr:createdDate "2013-04-10T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1977-12-08"^^xsd:date ;
+    hr:email "steven.allen@example.com"^^xsd:string ;
+    hr:emergencyContactName "Karen Allen"^^xsd:string ;
+    hr:emergencyContactPhone "555-0218"^^xsd:string ;
+    hr:employeeId 18 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Steven"^^xsd:string ;
+    hr:hireDate "2013-04-10"^^xsd:date ;
+    hr:lastName "Allen"^^xsd:string ;
+    hr:middleName "Paul"^^xsd:string ;
+    hr:modifiedDate "2024-01-30T13:45:00"^^xsd:dateTime ;
+    hr:phone "555-0118"^^xsd:string ;
+    hr:sSN "819-01-2346"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98403"^^xsd:string .
+
+<http://example.org/hr/trainingcourse/13> a hr:TrainingCourse ;
+    hr:cost 1100.0 ;
+    hr:courseCode "SALES201"^^xsd:string ;
+    hr:courseId 13 ;
+    hr:courseName "Sales Techniques Mastery"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Advanced sales strategies and techniques"^^xsd:string ;
+    hr:durationHours 20.0 ;
+    hr:isActive true ;
+    hr:provider "Sandler Training"^^xsd:string .
+
+<http://example.org/hr/benefit/2> a hr:Benefit ;
+    hr:benefitId 2 ;
+    hr:benefitName "Basic Health Insurance"^^xsd:string ;
+    hr:benefitType "Health"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Standard health coverage with moderate deductibles"^^xsd:string ;
+    hr:employeeCost 100.0 ;
+    hr:employerCost 300.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/department/4> a hr:Department ;
+    hr:budget 600000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "SALES"^^xsd:string ;
+    hr:departmentId 4 ;
+    hr:departmentName "Sales"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/12> ;
+    hr:modifiedDate "2024-12-05T16:45:00"^^xsd:dateTime .
+
+<http://example.org/hr/employee/13> a hr:Employee ;
+    hr:address "159 Cedar Road"^^xsd:string ;
+    hr:city "Redmond"^^xsd:string ;
+    hr:createdDate "2019-02-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1986-11-19"^^xsd:date ;
+    hr:email "mary.harris@example.com"^^xsd:string ;
+    hr:emergencyContactName "Richard Harris"^^xsd:string ;
+    hr:emergencyContactPhone "555-0213"^^xsd:string ;
+    hr:employeeId 13 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Mary"^^xsd:string ;
+    hr:hireDate "2019-02-01"^^xsd:date ;
+    hr:lastName "Harris"^^xsd:string ;
+    hr:middleName "Jane"^^xsd:string ;
+    hr:modifiedDate "2024-12-01T09:50:00"^^xsd:dateTime ;
+    hr:phone "555-0113"^^xsd:string ;
+    hr:sSN "314-56-7891"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98053"^^xsd:string .
+
+<http://example.org/hr/employee/14> a hr:Employee ;
+    hr:address "357 Elm Avenue"^^xsd:string ;
+    hr:city "Bellevue"^^xsd:string ;
+    hr:createdDate "2017-11-20T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1983-09-07"^^xsd:date ;
+    hr:email "richard.clark@example.com"^^xsd:string ;
+    hr:emergencyContactName "Susan Clark"^^xsd:string ;
+    hr:emergencyContactPhone "555-0214"^^xsd:string ;
+    hr:employeeId 14 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Richard"^^xsd:string ;
+    hr:hireDate "2017-11-20"^^xsd:date ;
+    hr:lastName "Clark"^^xsd:string ;
+    hr:modifiedDate "2024-06-08T14:40:00"^^xsd:dateTime ;
+    hr:phone "555-0114"^^xsd:string ;
+    hr:sSN "415-67-8902"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98006"^^xsd:string .
+
+<http://example.org/hr/employee/16> a hr:Employee ;
+    hr:address "597 Spruce Court"^^xsd:string ;
+    hr:city "Kirkland"^^xsd:string ;
+    hr:createdDate "2017-09-15T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1981-07-11"^^xsd:date ;
+    hr:email "thomas.walker@example.com"^^xsd:string ;
+    hr:emergencyContactName "Nancy Walker"^^xsd:string ;
+    hr:emergencyContactPhone "555-0216"^^xsd:string ;
+    hr:employeeId 16 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Thomas"^^xsd:string ;
+    hr:hireDate "2017-09-15"^^xsd:date ;
+    hr:lastName "Walker"^^xsd:string ;
+    hr:modifiedDate "2024-03-28T15:20:00"^^xsd:dateTime ;
+    hr:phone "555-0116"^^xsd:string ;
+    hr:sSN "617-89-0124"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98034"^^xsd:string .
+
+<http://example.org/hr/employee/6> a hr:Employee ;
+    hr:address "987 Birch Court"^^xsd:string ;
+    hr:city "Redmond"^^xsd:string ;
+    hr:createdDate "2020-01-15T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1988-05-25"^^xsd:date ;
+    hr:email "michael.brown@example.com"^^xsd:string ;
+    hr:emergencyContactName "Jennifer Brown"^^xsd:string ;
+    hr:emergencyContactPhone "555-0206"^^xsd:string ;
+    hr:employeeId 6 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Michael"^^xsd:string ;
+    hr:hireDate "2020-01-15"^^xsd:date ;
+    hr:lastName "Brown"^^xsd:string ;
+    hr:middleName "James"^^xsd:string ;
+    hr:modifiedDate "2024-07-18T09:30:00"^^xsd:dateTime ;
+    hr:phone "555-0106"^^xsd:string ;
+    hr:sSN "678-90-1234"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98052"^^xsd:string .
+
+<http://example.org/hr/employee/7> a hr:Employee ;
+    hr:address "147 Spruce Drive"^^xsd:string ;
+    hr:city "Kirkland"^^xsd:string ;
+    hr:createdDate "2021-04-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1992-12-03"^^xsd:date ;
+    hr:email "jennifer.davis@example.com"^^xsd:string ;
+    hr:emergencyContactName "David Davis"^^xsd:string ;
+    hr:emergencyContactPhone "555-0207"^^xsd:string ;
+    hr:employeeId 7 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Jennifer"^^xsd:string ;
+    hr:hireDate "2021-04-01"^^xsd:date ;
+    hr:lastName "Davis"^^xsd:string ;
+    hr:modifiedDate "2024-09-10T15:00:00"^^xsd:dateTime ;
+    hr:phone "555-0107"^^xsd:string ;
+    hr:sSN "789-01-2345"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98033"^^xsd:string .
+
+<http://example.org/hr/benefit/1> a hr:Benefit ;
+    hr:benefitId 1 ;
+    hr:benefitName "Premium Health Insurance"^^xsd:string ;
+    hr:benefitType "Health"^^xsd:string ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:description "Comprehensive health coverage with low deductibles"^^xsd:string ;
+    hr:employeeCost 150.0 ;
+    hr:employerCost 450.0 ;
+    hr:isActive true .
+
+<http://example.org/hr/department/1> a hr:Department ;
+    hr:budget 500000.0 ;
+    hr:createdDate "2020-01-01T09:00:00"^^xsd:dateTime ;
+    hr:departmentCode "IT"^^xsd:string ;
+    hr:departmentId 1 ;
+    hr:departmentName "Information Technology"^^xsd:string ;
+    hr:managerEmployee <http://example.org/hr/employee/5> ;
+    hr:modifiedDate "2025-01-15T14:30:00"^^xsd:dateTime .
+
+<http://example.org/hr/employee/10> a hr:Employee ;
+    hr:address "741 Maple Avenue"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2018-03-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1984-02-14"^^xsd:date ;
+    hr:email "paul.taylor@example.com"^^xsd:string ;
+    hr:emergencyContactName "Emily Taylor"^^xsd:string ;
+    hr:emergencyContactPhone "555-0210"^^xsd:string ;
+    hr:employeeId 10 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Paul"^^xsd:string ;
+    hr:hireDate "2018-03-01"^^xsd:date ;
+    hr:lastName "Taylor"^^xsd:string ;
+    hr:middleName "Robert"^^xsd:string ;
+    hr:modifiedDate "2024-08-20T10:25:00"^^xsd:dateTime ;
+    hr:phone "555-0110"^^xsd:string ;
+    hr:sSN "012-34-5678"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98105"^^xsd:string .
+
+<http://example.org/hr/employee/11> a hr:Employee ;
+    hr:address "852 Oak Boulevard"^^xsd:string ;
+    hr:city "Tacoma"^^xsd:string ;
+    hr:createdDate "2020-08-15T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1991-10-28"^^xsd:date ;
+    hr:email "emily.thomas@example.com"^^xsd:string ;
+    hr:emergencyContactName "John Thomas"^^xsd:string ;
+    hr:emergencyContactPhone "555-0211"^^xsd:string ;
+    hr:employeeId 11 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Emily"^^xsd:string ;
+    hr:hireDate "2020-08-15"^^xsd:date ;
+    hr:lastName "Thomas"^^xsd:string ;
+    hr:middleName "Grace"^^xsd:string ;
+    hr:modifiedDate "2024-10-05T16:30:00"^^xsd:dateTime ;
+    hr:phone "555-0111"^^xsd:string ;
+    hr:sSN "112-34-5679"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98402"^^xsd:string .
+
+<http://example.org/hr/employee/9> a hr:Employee ;
+    hr:address "369 Aspen Place"^^xsd:string ;
+    hr:city "Bellevue"^^xsd:string ;
+    hr:createdDate "2019-10-10T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1987-04-09"^^xsd:date ;
+    hr:email "linda.anderson@example.com"^^xsd:string ;
+    hr:emergencyContactName "Paul Anderson"^^xsd:string ;
+    hr:emergencyContactPhone "555-0209"^^xsd:string ;
+    hr:employeeId 9 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Linda"^^xsd:string ;
+    hr:hireDate "2019-10-10"^^xsd:date ;
+    hr:lastName "Anderson"^^xsd:string ;
+    hr:middleName "Kay"^^xsd:string ;
+    hr:modifiedDate "2024-05-14T14:10:00"^^xsd:dateTime ;
+    hr:phone "555-0109"^^xsd:string ;
+    hr:sSN "901-23-4567"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98005"^^xsd:string .
+
+<http://example.org/hr/employee/4> a hr:Employee ;
+    hr:address "321 Elm Street"^^xsd:string ;
+    hr:city "Tacoma"^^xsd:string ;
+    hr:createdDate "2017-02-20T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1982-01-30"^^xsd:date ;
+    hr:email "james.smith@example.com"^^xsd:string ;
+    hr:emergencyContactName "Sarah Smith"^^xsd:string ;
+    hr:emergencyContactPhone "555-0204"^^xsd:string ;
+    hr:employeeId 4 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "James"^^xsd:string ;
+    hr:hireDate "2017-02-20"^^xsd:date ;
+    hr:lastName "Smith"^^xsd:string ;
+    hr:modifiedDate "2024-03-15T10:45:00"^^xsd:dateTime ;
+    hr:phone "555-0104"^^xsd:string ;
+    hr:sSN "456-78-9012"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98401"^^xsd:string .
+
+<http://example.org/hr/employee/3> a hr:Employee ;
+    hr:address "789 Pine Road"^^xsd:string ;
+    hr:city "Bellevue"^^xsd:string ;
+    hr:createdDate "2019-09-10T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1990-07-08"^^xsd:date ;
+    hr:email "maria.garcia@example.com"^^xsd:string ;
+    hr:emergencyContactName "Carlos Garcia"^^xsd:string ;
+    hr:emergencyContactPhone "555-0203"^^xsd:string ;
+    hr:employeeId 3 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Maria"^^xsd:string ;
+    hr:hireDate "2019-09-10"^^xsd:date ;
+    hr:lastName "Garcia"^^xsd:string ;
+    hr:middleName "Elena"^^xsd:string ;
+    hr:modifiedDate "2024-06-22T16:15:00"^^xsd:dateTime ;
+    hr:phone "555-0103"^^xsd:string ;
+    hr:sSN "345-67-8901"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98004"^^xsd:string .
+
+<http://example.org/hr/employee/15> a hr:Employee ;
+    hr:address "486 Birch Lane"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2020-06-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1989-03-22"^^xsd:date ;
+    hr:email "susan.lewis@example.com"^^xsd:string ;
+    hr:emergencyContactName "Thomas Lewis"^^xsd:string ;
+    hr:emergencyContactPhone "555-0215"^^xsd:string ;
+    hr:employeeId 15 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Susan"^^xsd:string ;
+    hr:hireDate "2020-06-01"^^xsd:date ;
+    hr:lastName "Lewis"^^xsd:string ;
+    hr:middleName "Marie"^^xsd:string ;
+    hr:modifiedDate "2024-11-15T11:05:00"^^xsd:dateTime ;
+    hr:phone "555-0115"^^xsd:string ;
+    hr:sSN "516-78-9013"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98107"^^xsd:string .
+
+<http://example.org/hr/employee/1> a hr:Employee ;
+    hr:address "123 Maple Street"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2018-06-01T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1985-03-15"^^xsd:date ;
+    hr:email "alice.johnson@example.com"^^xsd:string ;
+    hr:emergencyContactName "Bob Johnson"^^xsd:string ;
+    hr:emergencyContactPhone "555-0201"^^xsd:string ;
+    hr:employeeId 1 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Alice"^^xsd:string ;
+    hr:hireDate "2018-06-01"^^xsd:date ;
+    hr:lastName "Johnson"^^xsd:string ;
+    hr:middleName "Marie"^^xsd:string ;
+    hr:modifiedDate "2024-01-10T14:30:00"^^xsd:dateTime ;
+    hr:phone "555-0101"^^xsd:string ;
+    hr:sSN "123-45-6789"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98101"^^xsd:string .
+
+<http://example.org/hr/employee/2> a hr:Employee ;
+    hr:address "456 Oak Avenue"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2015-03-15T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1978-11-22"^^xsd:date ;
+    hr:email "robert.chen@example.com"^^xsd:string ;
+    hr:emergencyContactName "Linda Chen"^^xsd:string ;
+    hr:emergencyContactPhone "555-0202"^^xsd:string ;
+    hr:employeeId 2 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Robert"^^xsd:string ;
+    hr:hireDate "2015-03-15"^^xsd:date ;
+    hr:lastName "Chen"^^xsd:string ;
+    hr:modifiedDate "2023-12-05T11:20:00"^^xsd:dateTime ;
+    hr:phone "555-0102"^^xsd:string ;
+    hr:sSN "234-56-7890"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98102"^^xsd:string .
+
+<http://example.org/hr/employee/8> a hr:Employee ;
+    hr:address "258 Willow Way"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2012-07-20T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1975-08-17"^^xsd:date ;
+    hr:email "david.martinez@example.com"^^xsd:string ;
+    hr:emergencyContactName "Carmen Martinez"^^xsd:string ;
+    hr:emergencyContactPhone "555-0208"^^xsd:string ;
+    hr:employeeId 8 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "David"^^xsd:string ;
+    hr:hireDate "2012-07-20"^^xsd:date ;
+    hr:lastName "Martinez"^^xsd:string ;
+    hr:middleName "Luis"^^xsd:string ;
+    hr:modifiedDate "2024-02-28T11:45:00"^^xsd:dateTime ;
+    hr:phone "555-0108"^^xsd:string ;
+    hr:sSN "890-12-3456"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98104"^^xsd:string .
+
+<http://example.org/hr/employee/12> a hr:Employee ;
+    hr:address "963 Pine Street"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2016-05-10T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1979-06-05"^^xsd:date ;
+    hr:email "john.white@example.com"^^xsd:string ;
+    hr:emergencyContactName "Mary White"^^xsd:string ;
+    hr:emergencyContactPhone "555-0212"^^xsd:string ;
+    hr:employeeId 12 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "John"^^xsd:string ;
+    hr:hireDate "2016-05-10"^^xsd:date ;
+    hr:lastName "White"^^xsd:string ;
+    hr:modifiedDate "2024-04-12T13:15:00"^^xsd:dateTime ;
+    hr:phone "555-0112"^^xsd:string ;
+    hr:sSN "213-45-6780"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98106"^^xsd:string .
+
+<http://example.org/hr/employee/5> a hr:Employee ;
+    hr:address "654 Cedar Lane"^^xsd:string ;
+    hr:city "Seattle"^^xsd:string ;
+    hr:createdDate "2014-11-05T09:00:00"^^xsd:dateTime ;
+    hr:dateOfBirth "1980-09-12"^^xsd:date ;
+    hr:email "sarah.williams@example.com"^^xsd:string ;
+    hr:emergencyContactName "Michael Williams"^^xsd:string ;
+    hr:emergencyContactPhone "555-0205"^^xsd:string ;
+    hr:employeeId 5 ;
+    hr:employeeStatus "Active" ;
+    hr:firstName "Sarah"^^xsd:string ;
+    hr:hireDate "2014-11-05"^^xsd:date ;
+    hr:lastName "Williams"^^xsd:string ;
+    hr:middleName "Ann"^^xsd:string ;
+    hr:modifiedDate "2024-11-30T13:20:00"^^xsd:dateTime ;
+    hr:phone "555-0105"^^xsd:string ;
+    hr:sSN "567-89-0123"^^xsd:string ;
+    hr:state "WA"^^xsd:string ;
+    hr:zipCode "98103"^^xsd:string .
+

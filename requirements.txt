@@ -1,0 +1,7 @@
+# Core dependencies
+rdflib>=7.0.0
+pyshacl>=0.25.0
+
+# Optional
+pyyaml>=6.0
+click>=8.1.0

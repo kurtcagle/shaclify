@@ -1,0 +1,47 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for Benefits table
+# Input: benefits.csv with columns: BenefitID, BenefitName, BenefitType, Description,
+#        EmployerCost, EmployeeCost, IsActive, CreatedDate
+
+CONSTRUCT {
+  ?benIri a hr:Benefit ;
+    hr:benefitId ?benefitId ;
+    hr:benefitName ?benefitName ;
+    hr:benefitType ?benefitType ;
+    hr:description ?description ;
+    hr:employerCost ?employerCost ;
+    hr:employeeCost ?employeeCost ;
+    hr:isActive ?isActive ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this benefit
+  BIND(URI(CONCAT("http://example.org/hr/benefit/", STR(?BenefitID))) AS ?benIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?BenefitID) AS ?benefitId)
+  BIND(xsd:string(?BenefitName) AS ?benefitName)
+  BIND(xsd:string(?BenefitType) AS ?benefitType)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map boolean field
+  BIND(IF(?IsActive = "1" || ?IsActive = "true" || ?IsActive = "True" || ?IsActive = "TRUE", 
+          xsd:boolean("true"), 
+          xsd:boolean("false")) AS ?isActive)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?Description) && ?Description != "", 
+          xsd:string(?Description), 
+          ?UNDEF) AS ?description)
+  
+  BIND(IF(BOUND(?EmployerCost) && ?EmployerCost != "", 
+          xsd:decimal(?EmployerCost), 
+          ?UNDEF) AS ?employerCost)
+  
+  BIND(IF(BOUND(?EmployeeCost) && ?EmployeeCost != "", 
+          xsd:decimal(?EmployeeCost), 
+          ?UNDEF) AS ?employeeCost)
+}

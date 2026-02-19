@@ -1,0 +1,88 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for Employees table
+# Input: employees.csv with columns: EmployeeID, FirstName, LastName, MiddleName, Email, Phone, 
+#        DateOfBirth, HireDate, TerminationDate, EmployeeStatus, SSN, Address, City, State, ZipCode,
+#        EmergencyContactName, EmergencyContactPhone, CreatedDate, ModifiedDate
+
+CONSTRUCT {
+  ?empIri a hr:Employee ;
+    hr:employeeId ?employeeId ;
+    hr:firstName ?firstName ;
+    hr:lastName ?lastName ;
+    hr:middleName ?middleName ;
+    hr:email ?email ;
+    hr:phone ?phone ;
+    hr:dateOfBirth ?dateOfBirth ;
+    hr:hireDate ?hireDate ;
+    hr:terminationDate ?terminationDate ;
+    hr:employeeStatus ?employeeStatus ;
+    hr:ssn ?ssn ;
+    hr:address ?address ;
+    hr:city ?city ;
+    hr:state ?state ;
+    hr:zipCode ?zipCode ;
+    hr:emergencyContactName ?emergencyContactName ;
+    hr:emergencyContactPhone ?emergencyContactPhone ;
+    hr:createdDate ?createdDate ;
+    hr:modifiedDate ?modifiedDate .
+}
+WHERE {
+  # Bind IRI for this employee
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?empIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?EmployeeID) AS ?employeeId)
+  BIND(xsd:string(?FirstName) AS ?firstName)
+  BIND(xsd:string(?LastName) AS ?lastName)
+  BIND(xsd:string(?Email) AS ?email)
+  BIND(xsd:date(?DateOfBirth) AS ?dateOfBirth)
+  BIND(xsd:date(?HireDate) AS ?hireDate)
+  BIND(xsd:string(?EmployeeStatus) AS ?employeeStatus)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  BIND(xsd:dateTime(?ModifiedDate) AS ?modifiedDate)
+  
+  # Map optional string fields
+  BIND(IF(BOUND(?MiddleName) && ?MiddleName != "", 
+          xsd:string(?MiddleName), 
+          ?UNDEF) AS ?middleName)
+  
+  BIND(IF(BOUND(?Phone) && ?Phone != "", 
+          xsd:string(?Phone), 
+          ?UNDEF) AS ?phone)
+  
+  BIND(IF(BOUND(?SSN) && ?SSN != "", 
+          xsd:string(?SSN), 
+          ?UNDEF) AS ?ssn)
+  
+  BIND(IF(BOUND(?Address) && ?Address != "", 
+          xsd:string(?Address), 
+          ?UNDEF) AS ?address)
+  
+  BIND(IF(BOUND(?City) && ?City != "", 
+          xsd:string(?City), 
+          ?UNDEF) AS ?city)
+  
+  BIND(IF(BOUND(?State) && ?State != "", 
+          xsd:string(?State), 
+          ?UNDEF) AS ?state)
+  
+  BIND(IF(BOUND(?ZipCode) && ?ZipCode != "", 
+          xsd:string(?ZipCode), 
+          ?UNDEF) AS ?zipCode)
+  
+  BIND(IF(BOUND(?EmergencyContactName) && ?EmergencyContactName != "", 
+          xsd:string(?EmergencyContactName), 
+          ?UNDEF) AS ?emergencyContactName)
+  
+  BIND(IF(BOUND(?EmergencyContactPhone) && ?EmergencyContactPhone != "", 
+          xsd:string(?EmergencyContactPhone), 
+          ?UNDEF) AS ?emergencyContactPhone)
+  
+  # Map optional date field
+  BIND(IF(BOUND(?TerminationDate) && ?TerminationDate != "", 
+          xsd:date(?TerminationDate), 
+          ?UNDEF) AS ?terminationDate)
+}

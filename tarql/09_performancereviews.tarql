@@ -1,0 +1,65 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for PerformanceReviews table
+# Input: performancereviews.csv with columns: ReviewID, EmployeeID, ReviewerID, ReviewDate,
+#        ReviewPeriodStart, ReviewPeriodEnd, OverallRating, StrengthsComments, ImprovementComments,
+#        Goals, EmployeeAcknowledged, AcknowledgedDate, CreatedDate
+
+CONSTRUCT {
+  ?reviewIri a hr:PerformanceReview ;
+    hr:reviewId ?reviewId ;
+    hr:employee ?employeeIri ;
+    hr:reviewer ?reviewerIri ;
+    hr:reviewDate ?reviewDate ;
+    hr:reviewPeriodStart ?reviewPeriodStart ;
+    hr:reviewPeriodEnd ?reviewPeriodEnd ;
+    hr:overallRating ?overallRating ;
+    hr:strengthsComments ?strengthsComments ;
+    hr:improvementComments ?improvementComments ;
+    hr:goals ?goals ;
+    hr:employeeAcknowledged ?employeeAcknowledged ;
+    hr:acknowledgedDate ?acknowledgedDate ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this performance review
+  BIND(URI(CONCAT("http://example.org/hr/performancereview/", STR(?ReviewID))) AS ?reviewIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?ReviewID) AS ?reviewId)
+  BIND(xsd:date(?ReviewDate) AS ?reviewDate)
+  BIND(xsd:date(?ReviewPeriodStart) AS ?reviewPeriodStart)
+  BIND(xsd:date(?ReviewPeriodEnd) AS ?reviewPeriodEnd)
+  BIND(xsd:decimal(?OverallRating) AS ?overallRating)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map required foreign key references
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?ReviewerID))) AS ?reviewerIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?StrengthsComments) && ?StrengthsComments != "", 
+          xsd:string(?StrengthsComments), 
+          ?UNDEF) AS ?strengthsComments)
+  
+  BIND(IF(BOUND(?ImprovementComments) && ?ImprovementComments != "", 
+          xsd:string(?ImprovementComments), 
+          ?UNDEF) AS ?improvementComments)
+  
+  BIND(IF(BOUND(?Goals) && ?Goals != "", 
+          xsd:string(?Goals), 
+          ?UNDEF) AS ?goals)
+  
+  # Map optional boolean field
+  BIND(IF(BOUND(?EmployeeAcknowledged), 
+          IF(?EmployeeAcknowledged = "1" || ?EmployeeAcknowledged = "true" || ?EmployeeAcknowledged = "True" || ?EmployeeAcknowledged = "TRUE", 
+             xsd:boolean("true"), 
+             xsd:boolean("false")),
+          ?UNDEF) AS ?employeeAcknowledged)
+  
+  BIND(IF(BOUND(?AcknowledgedDate) && ?AcknowledgedDate != "", 
+          xsd:dateTime(?AcknowledgedDate), 
+          ?UNDEF) AS ?acknowledgedDate)
+}

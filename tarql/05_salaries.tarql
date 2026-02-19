@@ -1,0 +1,48 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for Salaries table
+# Input: salaries.csv with columns: SalaryID, EmployeeID, SalaryAmount, EffectiveDate, EndDate,
+#        SalaryType, ChangeReason, ApprovedBy, CreatedDate
+
+CONSTRUCT {
+  ?salIri a hr:Salary ;
+    hr:salaryId ?salaryId ;
+    hr:employee ?employeeIri ;
+    hr:salaryAmount ?salaryAmount ;
+    hr:effectiveDate ?effectiveDate ;
+    hr:endDate ?endDate ;
+    hr:salaryType ?salaryType ;
+    hr:changeReason ?changeReason ;
+    hr:approvedBy ?approvedByIri ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this salary record
+  BIND(URI(CONCAT("http://example.org/hr/salary/", STR(?SalaryID))) AS ?salIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?SalaryID) AS ?salaryId)
+  BIND(xsd:decimal(?SalaryAmount) AS ?salaryAmount)
+  BIND(xsd:date(?EffectiveDate) AS ?effectiveDate)
+  BIND(xsd:string(?SalaryType) AS ?salaryType)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map required foreign key reference
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?EndDate) && ?EndDate != "", 
+          xsd:date(?EndDate), 
+          ?UNDEF) AS ?endDate)
+  
+  BIND(IF(BOUND(?ChangeReason) && ?ChangeReason != "", 
+          xsd:string(?ChangeReason), 
+          ?UNDEF) AS ?changeReason)
+  
+  # Map optional foreign key reference
+  BIND(IF(BOUND(?ApprovedBy) && ?ApprovedBy != "", 
+          URI(CONCAT("http://example.org/hr/employee/", STR(?ApprovedBy))), 
+          ?UNDEF) AS ?approvedByIri)
+}

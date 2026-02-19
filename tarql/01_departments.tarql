@@ -1,0 +1,38 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for Departments table
+# Input: departments.csv with columns: DepartmentID, DepartmentName, DepartmentCode, ManagerEmployeeID, Budget, CreatedDate, ModifiedDate
+
+CONSTRUCT {
+  ?deptIri a hr:Department ;
+    hr:departmentId ?departmentId ;
+    hr:departmentName ?departmentName ;
+    hr:departmentCode ?departmentCode ;
+    hr:managerEmployee ?managerEmployeeIri ;
+    hr:budget ?budget ;
+    hr:createdDate ?createdDate ;
+    hr:modifiedDate ?modifiedDate .
+}
+WHERE {
+  # Bind IRI for this department
+  BIND(URI(CONCAT("http://example.org/hr/department/", STR(?DepartmentID))) AS ?deptIri)
+  
+  # Map required fields with type casting
+  BIND(xsd:integer(?DepartmentID) AS ?departmentId)
+  BIND(xsd:string(?DepartmentName) AS ?departmentName)
+  BIND(xsd:string(?DepartmentCode) AS ?departmentCode)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  BIND(xsd:dateTime(?ModifiedDate) AS ?modifiedDate)
+  
+  # Map foreign key - ManagerEmployeeID (optional)
+  BIND(IF(BOUND(?ManagerEmployeeID) && ?ManagerEmployeeID != "", 
+          URI(CONCAT("http://example.org/hr/employee/", STR(?ManagerEmployeeID))), 
+          ?UNDEF) AS ?managerEmployeeIri)
+  
+  # Map optional decimal field
+  BIND(IF(BOUND(?Budget) && ?Budget != "", 
+          xsd:decimal(?Budget), 
+          ?UNDEF) AS ?budget)
+}

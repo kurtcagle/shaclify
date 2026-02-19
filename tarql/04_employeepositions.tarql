@@ -1,0 +1,48 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for EmployeePositions table
+# Input: employeepositions.csv with columns: EmployeePositionID, EmployeeID, DepartmentID, PositionID,
+#        StartDate, EndDate, IsCurrent, ReasonForChange, CreatedDate
+
+CONSTRUCT {
+  ?empPosIri a hr:EmployeePosition ;
+    hr:employeePositionId ?employeePositionId ;
+    hr:employee ?employeeIri ;
+    hr:department ?departmentIri ;
+    hr:position ?positionIri ;
+    hr:startDate ?startDate ;
+    hr:endDate ?endDate ;
+    hr:isCurrent ?isCurrent ;
+    hr:reasonForChange ?reasonForChange ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this employee position assignment
+  BIND(URI(CONCAT("http://example.org/hr/employeeposition/", STR(?EmployeePositionID))) AS ?empPosIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?EmployeePositionID) AS ?employeePositionId)
+  BIND(xsd:date(?StartDate) AS ?startDate)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map boolean field - handle different possible representations
+  BIND(IF(?IsCurrent = "1" || ?IsCurrent = "true" || ?IsCurrent = "True" || ?IsCurrent = "TRUE", 
+          xsd:boolean("true"), 
+          xsd:boolean("false")) AS ?isCurrent)
+  
+  # Map foreign key references (all required)
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  BIND(URI(CONCAT("http://example.org/hr/department/", STR(?DepartmentID))) AS ?departmentIri)
+  BIND(URI(CONCAT("http://example.org/hr/position/", STR(?PositionID))) AS ?positionIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?EndDate) && ?EndDate != "", 
+          xsd:date(?EndDate), 
+          ?UNDEF) AS ?endDate)
+  
+  BIND(IF(BOUND(?ReasonForChange) && ?ReasonForChange != "", 
+          xsd:string(?ReasonForChange), 
+          ?UNDEF) AS ?reasonForChange)
+}

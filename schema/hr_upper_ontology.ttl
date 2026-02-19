@@ -1,0 +1,632 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+@prefix hr: <http://example.org/hr/ontology#> .
+@prefix hr-upper: <http://example.org/hr/upper-ontology#> .
+
+# ============================================================
+# HR DATABASE - COMMON UPPER ONTOLOGY
+# ============================================================
+# Defines superclasses and superproperties for HR domain
+# Provides abstract conceptual framework above concrete classes
+# Enables reasoning, integration, and semantic interoperability
+# Aligned with FOAF, Dublin Core, Schema.org where applicable
+# ============================================================
+
+<http://example.org/hr/upper-ontology> a owl:Ontology ;
+    rdfs:label "HR Upper Ontology"@en ;
+    rdfs:comment "Common upper ontology providing superclasses and superproperties for HR domain"@en ;
+    dc:creator "HR Database Ontology Project" ;
+    dc:date "2026-02-19" ;
+    owl:versionInfo "1.0" ;
+    owl:imports <http://example.org/hr/ontology> ;
+    owl:imports <http://xmlns.com/foaf/0.1/> ;
+    owl:imports <http://purl.org/dc/terms/> .
+
+# ============================================================
+# TOP-LEVEL SUPERCLASSES
+# ============================================================
+
+hr-upper:Entity a owl:Class ;
+    rdfs:label "Entity"@en ;
+    rdfs:comment "Top-level class representing any identifiable thing in the HR domain"@en ;
+    owl:equivalentClass owl:Thing .
+
+hr-upper:Agent a owl:Class ;
+    rdfs:subClassOf hr-upper:Entity ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "An entity capable of acting, making decisions, or being responsible"@en ;
+    owl:equivalentClass foaf:Agent .
+
+hr-upper:Resource a owl:Class ;
+    rdfs:subClassOf hr-upper:Entity ;
+    rdfs:label "Resource"@en ;
+    rdfs:comment "A thing that can be used, consumed, or allocated"@en .
+
+hr-upper:Event a owl:Class ;
+    rdfs:subClassOf hr-upper:Entity ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Something that happens at a specific time and place"@en ;
+    owl:equivalentClass schema:Event .
+
+hr-upper:Relationship a owl:Class ;
+    rdfs:subClassOf hr-upper:Entity ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "A connection or association between entities"@en .
+
+hr-upper:Role a owl:Class ;
+    rdfs:subClassOf hr-upper:Entity ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "A function or position held within a context"@en .
+
+# ============================================================
+# ORGANIZATIONAL SUPERCLASSES
+# ============================================================
+
+hr-upper:Organization a owl:Class ;
+    rdfs:subClassOf hr-upper:Agent ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "A structured group of people with a collective goal"@en ;
+    owl:equivalentClass foaf:Organization, schema:Organization .
+
+hr-upper:OrganizationalUnit a owl:Class ;
+    rdfs:subClassOf hr-upper:Organization ;
+    rdfs:label "Organizational Unit"@en ;
+    rdfs:comment "A subdivision within an organization"@en .
+
+# Department is an OrganizationalUnit
+hr:Department rdfs:subClassOf hr-upper:OrganizationalUnit .
+
+# ============================================================
+# PERSON AND EMPLOYEE SUPERCLASSES
+# ============================================================
+
+hr-upper:Person a owl:Class ;
+    rdfs:subClassOf hr-upper:Agent ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "A human being"@en ;
+    owl:equivalentClass foaf:Person, schema:Person .
+
+hr-upper:Worker a owl:Class ;
+    rdfs:subClassOf hr-upper:Person ;
+    rdfs:label "Worker"@en ;
+    rdfs:comment "A person who performs work for an organization"@en .
+
+# Employee is a Worker
+hr:Employee rdfs:subClassOf hr-upper:Worker ;
+    rdfs:subClassOf foaf:Person .
+
+# ============================================================
+# JOB AND POSITION SUPERCLASSES
+# ============================================================
+
+hr-upper:JobRole a owl:Class ;
+    rdfs:subClassOf hr-upper:Role ;
+    rdfs:label "Job Role"@en ;
+    rdfs:comment "A defined set of responsibilities and functions in an organization"@en ;
+    owl:equivalentClass schema:JobPosting .
+
+# Position is a JobRole
+hr:Position rdfs:subClassOf hr-upper:JobRole .
+
+# ============================================================
+# ASSIGNMENT AND RELATIONSHIP SUPERCLASSES
+# ============================================================
+
+hr-upper:Assignment a owl:Class ;
+    rdfs:subClassOf hr-upper:Relationship ;
+    rdfs:label "Assignment"@en ;
+    rdfs:comment "The allocation of a person or resource to a role or task"@en .
+
+hr-upper:WorkAssignment a owl:Class ;
+    rdfs:subClassOf hr-upper:Assignment ;
+    rdfs:label "Work Assignment"@en ;
+    rdfs:comment "The assignment of a worker to a position or role"@en .
+
+# EmployeePosition is a WorkAssignment
+hr:EmployeePosition rdfs:subClassOf hr-upper:WorkAssignment .
+
+hr-upper:Enrollment a owl:Class ;
+    rdfs:subClassOf hr-upper:Relationship ;
+    rdfs:label "Enrollment"@en ;
+    rdfs:comment "Registration or participation in a program or offering"@en .
+
+# EmployeeBenefit and EmployeeTraining are Enrollments
+hr:EmployeeBenefit rdfs:subClassOf hr-upper:Enrollment .
+hr:EmployeeTraining rdfs:subClassOf hr-upper:Enrollment .
+
+# ============================================================
+# COMPENSATION AND FINANCIAL SUPERCLASSES
+# ============================================================
+
+hr-upper:FinancialResource a owl:Class ;
+    rdfs:subClassOf hr-upper:Resource ;
+    rdfs:label "Financial Resource"@en ;
+    rdfs:comment "Money or monetary value"@en .
+
+hr-upper:Compensation a owl:Class ;
+    rdfs:subClassOf hr-upper:FinancialResource ;
+    rdfs:label "Compensation"@en ;
+    rdfs:comment "Payment or reward for work or services"@en .
+
+# Salary is Compensation
+hr:Salary rdfs:subClassOf hr-upper:Compensation .
+
+# ============================================================
+# BENEFIT AND OFFERING SUPERCLASSES
+# ============================================================
+
+hr-upper:Offering a owl:Class ;
+    rdfs:subClassOf hr-upper:Resource ;
+    rdfs:label "Offering"@en ;
+    rdfs:comment "Something provided or made available"@en ;
+    owl:equivalentClass schema:Offer .
+
+hr-upper:EmployeeBenefitOffering a owl:Class ;
+    rdfs:subClassOf hr-upper:Offering ;
+    rdfs:label "Employee Benefit Offering"@en ;
+    rdfs:comment "A benefit or service provided to employees"@en .
+
+# Benefit is an EmployeeBenefitOffering
+hr:Benefit rdfs:subClassOf hr-upper:EmployeeBenefitOffering .
+
+hr-upper:LearningResource a owl:Class ;
+    rdfs:subClassOf hr-upper:Offering ;
+    rdfs:label "Learning Resource"@en ;
+    rdfs:comment "Educational or training content"@en ;
+    owl:equivalentClass schema:Course .
+
+# TrainingCourse is a LearningResource
+hr:TrainingCourse rdfs:subClassOf hr-upper:LearningResource .
+
+# ============================================================
+# REQUEST AND TRANSACTION SUPERCLASSES
+# ============================================================
+
+hr-upper:Request a owl:Class ;
+    rdfs:subClassOf hr-upper:Event ;
+    rdfs:label "Request"@en ;
+    rdfs:comment "A formal ask or application for something"@en .
+
+hr-upper:LeaveRequest a owl:Class ;
+    rdfs:subClassOf hr-upper:Request ;
+    rdfs:label "Leave Request"@en ;
+    rdfs:comment "Request for time away from work"@en .
+
+# TimeOffRequest is a LeaveRequest
+hr:TimeOffRequest rdfs:subClassOf hr-upper:LeaveRequest .
+
+# ============================================================
+# ASSESSMENT AND EVALUATION SUPERCLASSES
+# ============================================================
+
+hr-upper:Assessment a owl:Class ;
+    rdfs:subClassOf hr-upper:Event ;
+    rdfs:label "Assessment"@en ;
+    rdfs:comment "An evaluation or appraisal"@en .
+
+hr-upper:PerformanceAssessment a owl:Class ;
+    rdfs:subClassOf hr-upper:Assessment ;
+    rdfs:label "Performance Assessment"@en ;
+    rdfs:comment "Evaluation of work performance"@en .
+
+# PerformanceReview is a PerformanceAssessment
+hr:PerformanceReview rdfs:subClassOf hr-upper:PerformanceAssessment .
+
+# ============================================================
+# TOP-LEVEL SUPERPROPERTIES
+# ============================================================
+
+hr-upper:property a owl:ObjectProperty ;
+    rdfs:label "property"@en ;
+    rdfs:comment "Top-level property connecting entities"@en .
+
+hr-upper:hasIdentifier a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dc:identifier ;
+    rdfs:label "has identifier"@en ;
+    rdfs:comment "A unique identifier for an entity"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range xsd:integer .
+
+hr-upper:hasName a owl:DatatypeProperty ;
+    rdfs:subPropertyOf rdfs:label, foaf:name ;
+    rdfs:label "has name"@en ;
+    rdfs:comment "A name or label for an entity"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range xsd:string .
+
+hr-upper:hasDescription a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dc:description ;
+    rdfs:label "has description"@en ;
+    rdfs:comment "A textual description"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range xsd:string .
+
+# ============================================================
+# IDENTIFIER SUPERPROPERTIES
+# ============================================================
+
+# All ID properties are subproperties of hasIdentifier
+hr:departmentId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:positionId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:employeeId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:employeePositionId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:salaryId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:benefitId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:employeeBenefitId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:timeOffRequestId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:reviewId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:courseId rdfs:subPropertyOf hr-upper:hasIdentifier .
+hr:employeeTrainingId rdfs:subPropertyOf hr-upper:hasIdentifier .
+
+# ============================================================
+# NAME SUPERPROPERTIES
+# ============================================================
+
+# All name properties are subproperties of hasName
+hr:departmentName rdfs:subPropertyOf hr-upper:hasName .
+hr:positionTitle rdfs:subPropertyOf hr-upper:hasName .
+hr:firstName rdfs:subPropertyOf hr-upper:hasName, foaf:givenName .
+hr:lastName rdfs:subPropertyOf hr-upper:hasName, foaf:familyName .
+hr:middleName rdfs:subPropertyOf hr-upper:hasName .
+hr:benefitName rdfs:subPropertyOf hr-upper:hasName .
+hr:courseName rdfs:subPropertyOf hr-upper:hasName .
+
+# ============================================================
+# DESCRIPTION SUPERPROPERTIES
+# ============================================================
+
+hr:description rdfs:subPropertyOf hr-upper:hasDescription .
+
+# ============================================================
+# CODE AND CLASSIFICATION SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasCode a owl:DatatypeProperty ;
+    rdfs:label "has code"@en ;
+    rdfs:comment "A short identifier or classification code"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range xsd:string .
+
+hr:departmentCode rdfs:subPropertyOf hr-upper:hasCode .
+hr:positionCode rdfs:subPropertyOf hr-upper:hasCode .
+hr:courseCode rdfs:subPropertyOf hr-upper:hasCode .
+
+# ============================================================
+# TEMPORAL SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasTemporalEntity a owl:ObjectProperty ;
+    rdfs:label "has temporal entity"@en ;
+    rdfs:comment "Relates an entity to time"@en .
+
+hr-upper:hasStartDate a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasTemporalEntity, schema:startDate ;
+    rdfs:label "has start date"@en ;
+    rdfs:comment "The date something begins"@en ;
+    rdfs:range xsd:date .
+
+hr-upper:hasEndDate a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasTemporalEntity, schema:endDate ;
+    rdfs:label "has end date"@en ;
+    rdfs:comment "The date something ends"@en ;
+    rdfs:range xsd:date .
+
+hr-upper:hasDate a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dc:date ;
+    rdfs:label "has date"@en ;
+    rdfs:comment "A significant date associated with an entity"@en ;
+    rdfs:range xsd:date .
+
+hr-upper:hasDateTime a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dc:date ;
+    rdfs:label "has date time"@en ;
+    rdfs:comment "A date and time associated with an entity"@en ;
+    rdfs:range xsd:dateTime .
+
+hr-upper:createdAt a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasDateTime, dc:created ;
+    rdfs:label "created at"@en ;
+    rdfs:comment "The date and time of creation"@en ;
+    rdfs:range xsd:dateTime .
+
+hr-upper:modifiedAt a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasDateTime, dc:modified ;
+    rdfs:label "modified at"@en ;
+    rdfs:comment "The date and time of last modification"@en ;
+    rdfs:range xsd:dateTime .
+
+# Map temporal properties to superproperties
+hr:startDate rdfs:subPropertyOf hr-upper:hasStartDate .
+hr:endDate rdfs:subPropertyOf hr-upper:hasEndDate .
+hr:enrollmentDate rdfs:subPropertyOf hr-upper:hasStartDate .
+hr:completionDate rdfs:subPropertyOf hr-upper:hasEndDate .
+hr:hireDate rdfs:subPropertyOf hr-upper:hasStartDate .
+hr:terminationDate rdfs:subPropertyOf hr-upper:hasEndDate .
+hr:effectiveDate rdfs:subPropertyOf hr-upper:hasStartDate .
+hr:dateOfBirth rdfs:subPropertyOf hr-upper:hasDate .
+hr:reviewDate rdfs:subPropertyOf hr-upper:hasDate .
+hr:requestDate rdfs:subPropertyOf hr-upper:hasDateTime .
+hr:approvalDate rdfs:subPropertyOf hr-upper:hasDateTime .
+hr:acknowledgedDate rdfs:subPropertyOf hr-upper:hasDateTime .
+hr:expirationDate rdfs:subPropertyOf hr-upper:hasEndDate .
+hr:createdDate rdfs:subPropertyOf hr-upper:createdAt .
+hr:modifiedDate rdfs:subPropertyOf hr-upper:modifiedAt .
+hr:reviewPeriodStart rdfs:subPropertyOf hr-upper:hasStartDate .
+hr:reviewPeriodEnd rdfs:subPropertyOf hr-upper:hasEndDate .
+
+# ============================================================
+# STATUS AND STATE SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasStatus a owl:DatatypeProperty ;
+    rdfs:label "has status"@en ;
+    rdfs:comment "The current state or condition"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range xsd:string .
+
+hr-upper:isActive a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasStatus ;
+    rdfs:label "is active"@en ;
+    rdfs:comment "Indicates whether something is currently active"@en ;
+    rdfs:range xsd:boolean .
+
+hr:employeeStatus rdfs:subPropertyOf hr-upper:hasStatus .
+hr:status rdfs:subPropertyOf hr-upper:hasStatus .
+hr:requestStatus rdfs:subPropertyOf hr-upper:hasStatus .
+hr:isActive rdfs:subPropertyOf hr-upper:isActive .
+hr:isCurrent rdfs:subPropertyOf hr-upper:isActive .
+
+# ============================================================
+# RELATIONSHIP SUPERPROPERTIES
+# ============================================================
+
+hr-upper:relatesTo a owl:ObjectProperty ;
+    rdfs:label "relates to"@en ;
+    rdfs:comment "A general relationship between entities"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range hr-upper:Entity .
+
+hr-upper:hasParticipant a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:relatesTo ;
+    rdfs:label "has participant"@en ;
+    rdfs:comment "An entity involved in an event or relationship"@en .
+
+hr-upper:hasAgent a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:hasParticipant ;
+    rdfs:label "has agent"@en ;
+    rdfs:comment "The primary agent or actor"@en ;
+    rdfs:domain hr-upper:Entity ;
+    rdfs:range hr-upper:Agent .
+
+hr-upper:isAssignedTo a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:relatesTo ;
+    rdfs:label "is assigned to"@en ;
+    rdfs:comment "Indicates an assignment relationship"@en .
+
+hr-upper:manages a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:relatesTo ;
+    rdfs:label "manages"@en ;
+    rdfs:comment "Indicates a management relationship"@en ;
+    rdfs:domain hr-upper:Agent ;
+    rdfs:range hr-upper:Entity .
+
+hr-upper:participatesIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:hasParticipant ;
+    owl:inverseOf hr-upper:hasParticipant ;
+    rdfs:label "participates in"@en ;
+    rdfs:comment "Indicates participation"@en .
+
+# Map relationship properties
+hr:employee rdfs:subPropertyOf hr-upper:hasAgent .
+hr:managerEmployee rdfs:subPropertyOf hr-upper:manages .
+hr:department rdfs:subPropertyOf hr-upper:isAssignedTo .
+hr:position rdfs:subPropertyOf hr-upper:isAssignedTo .
+hr:course rdfs:subPropertyOf hr-upper:participatesIn .
+hr:benefit rdfs:subPropertyOf hr-upper:participatesIn .
+hr:reviewer rdfs:subPropertyOf hr-upper:hasAgent .
+hr:approvedBy rdfs:subPropertyOf hr-upper:hasAgent .
+
+# ============================================================
+# QUANTITATIVE SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasQuantity a owl:DatatypeProperty ;
+    rdfs:label "has quantity"@en ;
+    rdfs:comment "A numeric quantity or amount"@en ;
+    rdfs:domain hr-upper:Entity .
+
+hr-upper:hasMonetaryValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasQuantity ;
+    rdfs:label "has monetary value"@en ;
+    rdfs:comment "A monetary amount"@en ;
+    rdfs:range xsd:decimal .
+
+hr-upper:hasDuration a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasQuantity, schema:duration ;
+    rdfs:label "has duration"@en ;
+    rdfs:comment "A length of time"@en .
+
+hr-upper:hasRating a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasQuantity, schema:ratingValue ;
+    rdfs:label "has rating"@en ;
+    rdfs:comment "A rating or score"@en .
+
+# Map quantitative properties
+hr:budget rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:salaryAmount rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:minSalary rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:maxSalary rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:cost rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:employerCost rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:employeeCost rdfs:subPropertyOf hr-upper:hasMonetaryValue .
+hr:durationHours rdfs:subPropertyOf hr-upper:hasDuration .
+hr:totalDays rdfs:subPropertyOf hr-upper:hasDuration .
+hr:overallRating rdfs:subPropertyOf hr-upper:hasRating .
+hr:score rdfs:subPropertyOf hr-upper:hasRating .
+
+# ============================================================
+# CONTACT INFORMATION SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasContactInfo a owl:DatatypeProperty ;
+    rdfs:label "has contact information"@en ;
+    rdfs:comment "Contact details for a person or organization"@en ;
+    rdfs:domain hr-upper:Agent .
+
+hr-upper:hasEmail a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasContactInfo, foaf:mbox ;
+    rdfs:label "has email"@en ;
+    rdfs:comment "An email address"@en ;
+    rdfs:range xsd:string .
+
+hr-upper:hasPhone a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasContactInfo, foaf:phone ;
+    rdfs:label "has phone"@en ;
+    rdfs:comment "A telephone number"@en ;
+    rdfs:range xsd:string .
+
+hr:email rdfs:subPropertyOf hr-upper:hasEmail .
+hr:phone rdfs:subPropertyOf hr-upper:hasPhone .
+hr:emergencyContactPhone rdfs:subPropertyOf hr-upper:hasPhone .
+
+# ============================================================
+# LOCATION SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasLocation a owl:DatatypeProperty ;
+    rdfs:label "has location"@en ;
+    rdfs:comment "A physical location"@en ;
+    rdfs:domain hr-upper:Entity .
+
+hr-upper:hasAddress a owl:DatatypeProperty ;
+    rdfs:subPropertyOf hr-upper:hasLocation ;
+    rdfs:label "has address"@en ;
+    rdfs:comment "A postal address"@en ;
+    rdfs:range xsd:string .
+
+hr:address rdfs:subPropertyOf hr-upper:hasAddress .
+hr:city rdfs:subPropertyOf hr-upper:hasLocation .
+hr:state rdfs:subPropertyOf hr-upper:hasLocation .
+hr:zipCode rdfs:subPropertyOf hr-upper:hasLocation .
+
+# ============================================================
+# COMMENT AND TEXT SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasTextContent a owl:DatatypeProperty ;
+    rdfs:subPropertyOf rdfs:comment ;
+    rdfs:label "has text content"@en ;
+    rdfs:comment "Textual content or notes"@en ;
+    rdfs:range xsd:string .
+
+hr:comments rdfs:subPropertyOf hr-upper:hasTextContent .
+hr:strengthsComments rdfs:subPropertyOf hr-upper:hasTextContent .
+hr:improvementComments rdfs:subPropertyOf hr-upper:hasTextContent .
+hr:goals rdfs:subPropertyOf hr-upper:hasTextContent .
+hr:reasonForChange rdfs:subPropertyOf hr-upper:hasTextContent .
+hr:changeReason rdfs:subPropertyOf hr-upper:hasTextContent .
+
+# ============================================================
+# LEVEL AND CLASSIFICATION SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasLevel a owl:DatatypeProperty ;
+    rdfs:label "has level"@en ;
+    rdfs:comment "A hierarchical level or rank"@en ;
+    rdfs:range xsd:integer .
+
+hr-upper:hasType a owl:DatatypeProperty ;
+    rdfs:label "has type"@en ;
+    rdfs:comment "A classification or category"@en ;
+    rdfs:range xsd:string .
+
+hr:jobLevel rdfs:subPropertyOf hr-upper:hasLevel .
+hr:benefitType rdfs:subPropertyOf hr-upper:hasType .
+hr:salaryType rdfs:subPropertyOf hr-upper:hasType .
+hr:requestType rdfs:subPropertyOf hr-upper:hasType .
+hr:coverageLevel rdfs:subPropertyOf hr-upper:hasLevel .
+
+# ============================================================
+# PROVIDER AND SOURCE SUPERPROPERTIES
+# ============================================================
+
+hr-upper:providedBy a owl:ObjectProperty ;
+    rdfs:subPropertyOf hr-upper:relatesTo ;
+    rdfs:label "provided by"@en ;
+    rdfs:comment "The entity that provides or supplies something"@en .
+
+hr:provider rdfs:subPropertyOf hr-upper:providedBy .
+
+# ============================================================
+# CERTIFICATION SUPERPROPERTIES
+# ============================================================
+
+hr-upper:hasCertification a owl:DatatypeProperty ;
+    rdfs:label "has certification"@en ;
+    rdfs:comment "A certification identifier or credential"@en ;
+    rdfs:range xsd:string .
+
+hr:certificationNumber rdfs:subPropertyOf hr-upper:hasCertification .
+
+# ============================================================
+# ACKNOWLEDGEMENT SUPERPROPERTIES
+# ============================================================
+
+hr-upper:isAcknowledged a owl:DatatypeProperty ;
+    rdfs:label "is acknowledged"@en ;
+    rdfs:comment "Indicates acknowledgement or confirmation"@en ;
+    rdfs:range xsd:boolean .
+
+hr:employeeAcknowledged rdfs:subPropertyOf hr-upper:isAcknowledged .
+
+# ============================================================
+# INFERENCE RULES (OWL AXIOMS)
+# ============================================================
+
+# Transitive management hierarchy
+hr-upper:manages a owl:TransitiveProperty .
+
+# Symmetric colleague relationship
+hr-upper:colleagueOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:subPropertyOf hr-upper:relatesTo ;
+    rdfs:label "colleague of"@en ;
+    rdfs:comment "Works with (symmetric relationship)"@en ;
+    rdfs:domain hr-upper:Worker ;
+    rdfs:range hr-upper:Worker .
+
+# Inverse properties
+hr-upper:isManagedBy owl:inverseOf hr-upper:manages .
+
+# Functional properties (single-valued)
+hr:employeeId a owl:FunctionalProperty .
+hr:departmentId a owl:FunctionalProperty .
+hr:positionId a owl:FunctionalProperty .
+
+# ============================================================
+# DISJOINT CLASSES
+# ============================================================
+
+# Persons and Organizations are disjoint
+hr-upper:Person owl:disjointWith hr-upper:Organization .
+
+# Events and Agents are disjoint
+hr-upper:Event owl:disjointWith hr-upper:Agent .
+
+# ============================================================
+# PROPERTY CHARACTERISTICS
+# ============================================================
+
+# Irreflexive properties
+hr-upper:manages a owl:IrreflexiveProperty .  # Can't manage oneself
+
+# Asymmetric properties
+hr-upper:manages a owl:AsymmetricProperty .  # If A manages B, B doesn't manage A
+
+# ============================================================
+# END OF UPPER ONTOLOGY
+# ============================================================

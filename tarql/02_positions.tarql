@@ -1,0 +1,36 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for Positions table
+# Input: positions.csv with columns: PositionID, PositionTitle, PositionCode, JobLevel, MinSalary, MaxSalary, Description, CreatedDate
+
+CONSTRUCT {
+  ?posIri a hr:Position ;
+    hr:positionId ?positionId ;
+    hr:positionTitle ?positionTitle ;
+    hr:positionCode ?positionCode ;
+    hr:jobLevel ?jobLevel ;
+    hr:minSalary ?minSalary ;
+    hr:maxSalary ?maxSalary ;
+    hr:description ?description ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this position
+  BIND(URI(CONCAT("http://example.org/hr/position/", STR(?PositionID))) AS ?posIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?PositionID) AS ?positionId)
+  BIND(xsd:string(?PositionTitle) AS ?positionTitle)
+  BIND(xsd:string(?PositionCode) AS ?positionCode)
+  BIND(xsd:integer(?JobLevel) AS ?jobLevel)
+  BIND(xsd:decimal(?MinSalary) AS ?minSalary)
+  BIND(xsd:decimal(?MaxSalary) AS ?maxSalary)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map optional description field
+  BIND(IF(BOUND(?Description) && ?Description != "", 
+          xsd:string(?Description), 
+          ?UNDEF) AS ?description)
+}

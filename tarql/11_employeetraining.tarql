@@ -1,0 +1,57 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for EmployeeTraining table
+# Input: employeetraining.csv with columns: EmployeeTrainingID, EmployeeID, CourseID, EnrollmentDate,
+#        CompletionDate, Status, Score, CertificationNumber, ExpirationDate, Comments, CreatedDate
+
+CONSTRUCT {
+  ?empTrainIri a hr:EmployeeTraining ;
+    hr:employeeTrainingId ?employeeTrainingId ;
+    hr:employee ?employeeIri ;
+    hr:course ?courseIri ;
+    hr:enrollmentDate ?enrollmentDate ;
+    hr:completionDate ?completionDate ;
+    hr:status ?status ;
+    hr:score ?score ;
+    hr:certificationNumber ?certificationNumber ;
+    hr:expirationDate ?expirationDate ;
+    hr:comments ?comments ;
+    hr:createdDate ?createdDate .
+}
+WHERE {
+  # Bind IRI for this employee training record
+  BIND(URI(CONCAT("http://example.org/hr/employeetraining/", STR(?EmployeeTrainingID))) AS ?empTrainIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?EmployeeTrainingID) AS ?employeeTrainingId)
+  BIND(xsd:date(?EnrollmentDate) AS ?enrollmentDate)
+  BIND(xsd:string(?Status) AS ?status)
+  BIND(xsd:dateTime(?CreatedDate) AS ?createdDate)
+  
+  # Map required foreign key references
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  BIND(URI(CONCAT("http://example.org/hr/trainingcourse/", STR(?CourseID))) AS ?courseIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?CompletionDate) && ?CompletionDate != "", 
+          xsd:date(?CompletionDate), 
+          ?UNDEF) AS ?completionDate)
+  
+  BIND(IF(BOUND(?Score) && ?Score != "", 
+          xsd:decimal(?Score), 
+          ?UNDEF) AS ?score)
+  
+  BIND(IF(BOUND(?CertificationNumber) && ?CertificationNumber != "", 
+          xsd:string(?CertificationNumber), 
+          ?UNDEF) AS ?certificationNumber)
+  
+  BIND(IF(BOUND(?ExpirationDate) && ?ExpirationDate != "", 
+          xsd:date(?ExpirationDate), 
+          ?UNDEF) AS ?expirationDate)
+  
+  BIND(IF(BOUND(?Comments) && ?Comments != "", 
+          xsd:string(?Comments), 
+          ?UNDEF) AS ?comments)
+}

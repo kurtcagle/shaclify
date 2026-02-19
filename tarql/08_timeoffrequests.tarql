@@ -1,0 +1,52 @@
+PREFIX hr: <http://example.org/hr/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# TARQL script for TimeOffRequests table
+# Input: timeoffrequests.csv with columns: TimeOffRequestID, EmployeeID, RequestType, StartDate, EndDate,
+#        TotalDays, RequestStatus, RequestDate, ApprovedBy, ApprovalDate, Comments
+
+CONSTRUCT {
+  ?timeOffIri a hr:TimeOffRequest ;
+    hr:timeOffRequestId ?timeOffRequestId ;
+    hr:employee ?employeeIri ;
+    hr:requestType ?requestType ;
+    hr:startDate ?startDate ;
+    hr:endDate ?endDate ;
+    hr:totalDays ?totalDays ;
+    hr:requestStatus ?requestStatus ;
+    hr:requestDate ?requestDate ;
+    hr:approvedBy ?approvedByIri ;
+    hr:approvalDate ?approvalDate ;
+    hr:comments ?comments .
+}
+WHERE {
+  # Bind IRI for this time off request
+  BIND(URI(CONCAT("http://example.org/hr/timeoffrequest/", STR(?TimeOffRequestID))) AS ?timeOffIri)
+  
+  # Map required fields
+  BIND(xsd:integer(?TimeOffRequestID) AS ?timeOffRequestId)
+  BIND(xsd:string(?RequestType) AS ?requestType)
+  BIND(xsd:date(?StartDate) AS ?startDate)
+  BIND(xsd:date(?EndDate) AS ?endDate)
+  BIND(xsd:decimal(?TotalDays) AS ?totalDays)
+  BIND(xsd:string(?RequestStatus) AS ?requestStatus)
+  BIND(xsd:dateTime(?RequestDate) AS ?requestDate)
+  
+  # Map required foreign key reference
+  BIND(URI(CONCAT("http://example.org/hr/employee/", STR(?EmployeeID))) AS ?employeeIri)
+  
+  # Map optional foreign key reference
+  BIND(IF(BOUND(?ApprovedBy) && ?ApprovedBy != "", 
+          URI(CONCAT("http://example.org/hr/employee/", STR(?ApprovedBy))), 
+          ?UNDEF) AS ?approvedByIri)
+  
+  # Map optional fields
+  BIND(IF(BOUND(?ApprovalDate) && ?ApprovalDate != "", 
+          xsd:dateTime(?ApprovalDate), 
+          ?UNDEF) AS ?approvalDate)
+  
+  BIND(IF(BOUND(?Comments) && ?Comments != "", 
+          xsd:string(?Comments), 
+          ?UNDEF) AS ?comments)
+}
